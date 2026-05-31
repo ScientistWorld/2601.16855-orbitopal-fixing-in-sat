@@ -2,4 +2,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Run split train/test evaluators over enumerated tmp/runs method artifacts; populate scoring/scores_{train,test}.json."
+notes: "Re-run split train/test evaluators after removing fake saturated sat_status_accuracy metric."

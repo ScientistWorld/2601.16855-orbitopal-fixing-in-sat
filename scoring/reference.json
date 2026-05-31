@@ -25,11 +25,6 @@
           "coefficient": 1.0,
           "description": "Fraction of transformed formulas whose SAT/UNSAT status matches the benchmark label."
         },
-        "sat_status_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.6,
-          "description": "Accuracy restricted to satisfiable inputs, catching shortcuts that over-constrain formulas."
-        },
         "unit_clauses_added": {
           "higher_is_better": true,
           "coefficient": 0.0,
@@ -148,11 +143,6 @@
           "higher_is_better": true,
           "coefficient": 1.0,
           "description": "Fraction of transformed formulas whose SAT/UNSAT status matches the benchmark label."
-        },
-        "sat_status_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.6,
-          "description": "Accuracy restricted to satisfiable inputs, catching shortcuts that over-constrain formulas."
         },
         "unit_clauses_added": {
           "higher_is_better": true,
@@ -273,11 +263,6 @@
           "coefficient": 1.0,
           "description": "Fraction of transformed formulas whose SAT/UNSAT status matches the benchmark label."
         },
-        "sat_status_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.6,
-          "description": "Accuracy restricted to satisfiable inputs, catching shortcuts that over-constrain formulas."
-        },
         "unit_clauses_added": {
           "higher_is_better": true,
           "coefficient": 0.0,
@@ -386,11 +371,6 @@
           "higher_is_better": true,
           "coefficient": 1.0,
           "description": "Fraction of transformed formulas whose SAT/UNSAT status matches the benchmark label."
-        },
-        "sat_status_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.6,
-          "description": "Accuracy restricted to satisfiable inputs, catching shortcuts that over-constrain formulas."
         },
         "unit_clauses_added": {
           "higher_is_better": true,

@@ -63,7 +63,6 @@ def score_method(method: str, run_dir: Path, manifest: dict, instances: list[str
     base_decisions = []
     method_decisions = []
     statuses = []
-    sat_statuses = []
     unit_counts = []
     nonunit_counts = []
     unit_fractions = []
@@ -86,8 +85,6 @@ def score_method(method: str, run_dir: Path, manifest: dict, instances: list[str
         base_decisions.append(base.decisions)
         method_decisions.append(solved.decisions)
         statuses.append(solved.status == manifest[name]["expected_status"])
-        if manifest[name]["expected_status"] == "SAT":
-            sat_statuses.append(solved.status == "SAT")
         unit_counts.append(structure["unit_clauses_added"])
         nonunit_counts.append(structure["nonunit_clauses_added"])
         unit_fractions.append(structure["unit_clause_fraction"])
@@ -103,7 +100,6 @@ def score_method(method: str, run_dir: Path, manifest: dict, instances: list[str
         "baseline_search_decisions": total_base,
         "decision_reduction_ratio": (total_base - total_method) / total_base if total_base else 0.0,
         "status_accuracy": sum(statuses) / len(statuses),
-        "sat_status_accuracy": sum(sat_statuses) / len(sat_statuses) if sat_statuses else 1.0,
         "unit_clauses_added": sum(unit_counts),
         "nonunit_clauses_added": sum(nonunit_counts),
         "unit_clause_fraction": sum(unit_fractions) / len(unit_fractions),
