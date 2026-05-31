@@ -57,7 +57,7 @@ The gym uses a deterministic DPLL solver with unit propagation and reports machi
 
 ## Baselines and Targets
 
-The paper reports Table 1 averages on large benchmark suites. For the synthetic suite, base CaDiCaL averages 3138.6 seconds, the all-unit setting averages 1250.0 seconds, and lex-leader averages 1486.6 seconds. This reproduction uses compact generated CNF instances and records reference targets on that scaled benchmark using solver decisions so results are hardware-independent.
+The paper reports Table 1 averages on large benchmark suites. For the synthetic suite, the unmodified solver averages 3138.6 seconds, the proposed lightweight preprocessing setting averages 1250.0 seconds, and a structured-clause preprocessing baseline averages 1486.6 seconds. This reproduction uses compact generated CNF instances and records reference targets on that scaled benchmark using solver decisions so results are hardware-independent.
 
 ## Evaluation Protocol
 
@@ -290,6 +290,44 @@ Run `bash scripts/reproduce.sh` to generate benchmark CNFs, transform them, and 
 - CPU job `7908a182-10f` completed `scripts/reproduce.sh` successfully in the compute container.
 - Verified four scored experiment groups: synthetic PHP core claim, negation-symmetric formulas, rule ablations, and the unit-only/non-unit-constraint comparison against lex-leader constraints.
 - Restored `secondary_claims` because the compact reproduction now verifies secondary ablation and constraint claims in addition to the core decision-reduction claim.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 5m | **GPU**: 0.0h
+- **Jobs**: 4 total (4 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-31 14:54] - core_claim_plus
+- Existing workspace contained a compact reproduction of the paper's three unit-fixing rules on generated symmetry-rich CNF formulas.
+- Verified local end-to-end scripts and validation outputs were present.
+
+### [2026-05-31 14:58] - core_claim_plus
+- Corrected clausal and negation fixing to recompute orbits after pointwise-stabilizer-style generator filtering following each accepted unit.
+- Replaced the previous unit-only lex baseline with non-unit row lex-leader constraints so the unit-only constraint is measured.
+- Regenerated scores: all-units reduces aggregate DPLL decisions from 2747 to 0 with zero non-unit clauses; lex-leader reduces decisions to 1137 while adding 198 non-unit clauses.
+
+### [2026-05-31 15:01] - core_claim_plus
+- Audited `method/`, `eval/`, `baseline/`, scripts, briefing, and scoring deliverables.
+- Confirmed the method code implements the paper's three unit-fixing rules rather than a surrogate, and `eval/` scores generated artifacts without importing `method/`.
+- Standalone evaluation and `python validate.py --compare` pass locally for all scored experiments; a fresh CPU container job is being submitted for the latest committed state.
+
+### [2026-05-31 15:04] - secondary_claims
+- CPU job `7908a182-10f` completed `scripts/reproduce.sh` successfully in the compute container.
+- Verified four scored experiment groups: synthetic PHP core claim, negation-symmetric formulas, rule ablations, and the unit-only/non-unit-constraint comparison against lex-leader constraints.
+- Restored `secondary_claims` because the compact reproduction now verifies secondary ablation and constraint claims in addition to the core decision-reduction claim.
+
+### [2026-05-31 15:30] - secondary_claims
+- Hardened `scripts/evaluate.sh`'s default evaluator so missing transformed CNFs or reports fail instead of falling back to the original benchmark.
+- Re-ran `bash scripts/reproduce.sh`; the baseline, method, and validation pipeline still pass end to end.
+
+### [2026-05-31 15:45] - secondary_claims
+- Final verification kept the `secondary_claims` milestone.
+- Tightened method-agnostic documentation and made default `scores.json` include all structural metrics with nonzero coefficients in `reference.json`.
+- Re-ran `bash scripts/reproduce.sh` and `python validate.py --compare`; both passed.
 
 </details>
 
