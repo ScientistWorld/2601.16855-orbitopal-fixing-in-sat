@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Regenerate method artifacts and split scores after aligning train primaries with reference and adding same-scale negation holdout."
+notes: "Train/test split over deterministic SAT decision and unit-clause constraint metrics; 20 train metrics and 20 test metrics scored across 4 experiments; train primaries now match paper-scale reference, test remains distinct with comparable rule-ablation and negation holdout behavior."
