@@ -37,5 +37,10 @@
 - Regenerated `scores.json`, `scores_train.json`, and `scores_test.json`; lex-leader now scores as 0.0 unit-clause fraction on experiments where it adds only non-unit clauses.
 - Re-ran `bash scripts/reproduce.sh`, train/test evaluators, and `python validate.py --compare`; all passed locally before submitting another CPU verification job.
 
+### [2026-05-31 15:55] - secondary_claims
+- Final verification reviewed problem/method separation, scoring coefficients, train/test evaluator artifacts, and download portability.
+- Added explicit notes to `reference.json` explaining the scaled hardware-independent benchmark targets relative to the paper's full wall-clock tables.
+- Removed tracked generated job logs and trajectory traces from the source tree; milestone remains `secondary_claims`.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.

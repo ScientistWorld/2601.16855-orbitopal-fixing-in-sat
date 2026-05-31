@@ -135,7 +135,8 @@
           "clause_overhead_ratio": 0.0,
           "conflicting_unit_variables": 0
         }
-      }
+      },
+      "notes": "Paper Table 1 reports wall-clock runtime on a full synthetic SAT suite; this gym uses compact generated pigeonhole CNFs and deterministic DPLL decision counts plus structural clause metrics to avoid hardware-dependent scoring."
     },
     "negation_symmetric_cnf": {
       "description": "Scaled complement-symmetric formulas scored with deterministic DPLL decisions; paper Table 1 motivates this target by reporting that negation fixing improves synthetic-suite runtime.",
@@ -272,7 +273,8 @@
           "clause_overhead_ratio": 0.009765625,
           "conflicting_unit_variables": 0
         }
-      }
+      },
+      "notes": "Paper reports negation-symmetry fixing effects inside the full synthetic-suite comparisons; this gym isolates compact complement-symmetric CNFs and scores deterministic decisions plus structural constraints."
     },
     "unit_only_constraint": {
       "description": "Constraint target from the paper: fixing techniques should add only unit clauses while preserving satisfiability.",
@@ -396,7 +398,8 @@
           "clause_overhead_ratio": 0.008540372670807454,
           "conflicting_unit_variables": 0
         }
-      }
+      },
+      "notes": "Paper claims the fixing transformations add only unit clauses; this gym measures that structural constraint directly on generated CNF outputs and contrasts it with a non-unit structured-clause baseline."
     },
     "rule_ablation": {
       "description": "Secondary scaled benchmark matching the paper settings that compare orbitopal-only, clausal-only, negation-only, all-units, and lex-leader configurations.",
@@ -520,7 +523,8 @@
           "clause_overhead_ratio": 0.15372670807453417,
           "conflicting_unit_variables": 0
         }
-      }
+      },
+      "notes": "Paper Table 1 compares individual fixing settings, all-units, lex-leader, and the solver baseline on the full suite; this gym maps that comparison to compact generated instances with deterministic decision counts."
     }
   }
 }
