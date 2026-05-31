@@ -91,6 +91,17 @@ def complete_forbidden(nvars: int) -> tuple[int, list[tuple[int, ...]], dict]:
     return nvars, clauses, metadata
 
 
+def complete_forbidden_with_dummy(nvars: int) -> tuple[int, list[tuple[int, ...]], dict]:
+    base_nvars, clauses, metadata = complete_forbidden(nvars)
+    dummy = base_nvars + 1
+    metadata = dict(metadata)
+    metadata["family"] = "complete_forbidden_with_dummy"
+    metadata["variables"] = dict(metadata["variables"])
+    metadata["variables"][dummy] = f"dummy_{dummy}"
+    metadata["generators"] = list(metadata["generators"]) + [{str(dummy): -dummy}]
+    return dummy, clauses, metadata
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="data/benchmarks")
@@ -105,6 +116,7 @@ def main() -> None:
         "symmetric_choice_8": symmetric_choice(8),
         "negation_pair": negation_pair(),
         "complete_forbidden_10": complete_forbidden(10),
+        "complete_forbidden_10_holdout": complete_forbidden_with_dummy(10),
     }
     manifest = {}
     for name, (nvars, clauses, metadata) in instances.items():

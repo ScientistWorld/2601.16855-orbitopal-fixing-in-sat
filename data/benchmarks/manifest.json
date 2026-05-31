@@ -28,5 +28,10 @@
     "cnf": "data/benchmarks/complete_forbidden_10.cnf",
     "metadata": "data/benchmarks/complete_forbidden_10.json",
     "expected_status": "UNSAT"
+  },
+  "complete_forbidden_10_holdout": {
+    "cnf": "data/benchmarks/complete_forbidden_10_holdout.cnf",
+    "metadata": "data/benchmarks/complete_forbidden_10_holdout.json",
+    "expected_status": "UNSAT"
   }
 }

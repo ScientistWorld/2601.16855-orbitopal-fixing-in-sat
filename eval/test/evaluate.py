@@ -10,16 +10,18 @@ from eval.sat_utils import dpll_solve, read_dimacs, unit_propagate
 
 EXPERIMENTS = {
     "synthetic_php": ["php_7_6"],
-    "negation_symmetric_cnf": ["complete_forbidden_10"],
+    "negation_symmetric_cnf": ["complete_forbidden_10_holdout", "negation_pair"],
     "rule_ablation": [
         "php_6_5",
         "php_7_6",
         "complete_forbidden_10",
+        "complete_forbidden_10_holdout",
     ],
     "unit_only_constraint": [
         "php_6_5",
         "php_7_6",
         "complete_forbidden_10",
+        "complete_forbidden_10_holdout",
     ],
 }
 

@@ -13,5 +13,8 @@ set -e
 
 cd /home/user
 
+bash scripts/baseline.sh lex_leader
+bash scripts/method.sh
 bash scripts/evaluate_train.sh
 bash scripts/evaluate_test.sh
+python validate.py --compare
