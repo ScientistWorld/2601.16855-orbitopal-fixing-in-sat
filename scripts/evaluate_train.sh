@@ -10,19 +10,17 @@ cd /home/user
 
 mkdir -p scoring
 
-RUN_DIR="${RUN_DIR:-tmp/runs}"
-METHODS="${1:-}"
+RUN_DIR="${1:-${RUN_DIR:-tmp/runs}}"
 
-if [ -z "$METHODS" ]; then
-  METHODS="$(python - <<'PY'
+METHODS="$(RUN_DIR="$RUN_DIR" python - <<'PY'
+import os
 from pathlib import Path
 
-run_dir = Path("tmp/runs")
+run_dir = Path(os.environ["RUN_DIR"])
 methods = sorted(path.name for path in run_dir.iterdir() if path.is_dir()) if run_dir.exists() else []
 print(",".join(methods))
 PY
 )"
-fi
 
 python -m eval.train.evaluate \
   --manifest data/benchmarks/manifest.json \

@@ -10,8 +10,7 @@ cd /home/user
 
 mkdir -p scoring
 
-RUN_DIR="${RUN_DIR:-tmp/runs}"
-REQUESTED_METHODS="${1:-}"
+RUN_DIR="${1:-${RUN_DIR:-tmp/runs}}"
 TRAIN_METHODS=""
 
 if [ -f scoring/scores_train.json ]; then
@@ -28,25 +27,14 @@ PY
 )"
 fi
 
-if [ -n "$TRAIN_METHODS" ] && [ -n "$REQUESTED_METHODS" ]; then
-  METHODS="$(TRAIN_METHODS="$TRAIN_METHODS" REQUESTED_METHODS="$REQUESTED_METHODS" python - <<'PY'
-import os
-
-methods = set()
-for raw in (os.environ["TRAIN_METHODS"], os.environ["REQUESTED_METHODS"]):
-    methods.update(method.strip() for method in raw.split(",") if method.strip())
-print(",".join(sorted(methods)))
-PY
-)"
-elif [ -n "$TRAIN_METHODS" ]; then
+if [ -n "$TRAIN_METHODS" ]; then
   METHODS="$TRAIN_METHODS"
-elif [ -n "$REQUESTED_METHODS" ]; then
-  METHODS="$REQUESTED_METHODS"
 else
-  METHODS="$(python - <<'PY'
+  METHODS="$(RUN_DIR="$RUN_DIR" python - <<'PY'
+import os
 from pathlib import Path
 
-run_dir = Path("tmp/runs")
+run_dir = Path(os.environ["RUN_DIR"])
 methods = sorted(path.name for path in run_dir.iterdir() if path.is_dir()) if run_dir.exists() else []
 print(",".join(methods))
 PY
