@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Improvements: complementary train/test instance split, artifact-derived structural metrics, missing-output failures, contradiction and bloat penalties, score slice markers. Notes: see DESIGN_NOTES.md."

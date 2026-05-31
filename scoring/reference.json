@@ -7,31 +7,58 @@
       "metrics": {
         "decision_reduction_ratio": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Fractional reduction in deterministic DPLL decisions relative to the unprocessed formula."
         },
         "search_decisions": {
           "higher_is_better": false,
-          "coefficient": -0.5
+          "coefficient": -0.5,
+          "description": "Total deterministic DPLL decisions after applying the method output."
         },
         "baseline_search_decisions": {
           "higher_is_better": false,
-          "coefficient": 0.0
+          "coefficient": 0.0,
+          "description": "Reference DPLL decision count on the original formulas; reported for normalization only."
         },
         "status_accuracy": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Fraction of transformed formulas whose SAT/UNSAT status matches the benchmark label."
+        },
+        "sat_status_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Accuracy restricted to satisfiable inputs, catching shortcuts that over-constrain formulas."
         },
         "unit_clauses_added": {
           "higher_is_better": true,
-          "coefficient": 0.1
+          "coefficient": 0.0,
+          "description": "Number of added unit clauses, reported for diagnosis but not rewarded directly."
         },
         "propagation_solved_fraction": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.4,
+          "description": "Fraction of transformed formulas solved by unit propagation alone."
         },
         "nonunit_clauses_added": {
           "higher_is_better": false,
-          "coefficient": -1.0
+          "coefficient": -1.0,
+          "description": "Number of added non-unit clauses, penalizing methods that violate the paper constraint."
+        },
+        "unit_clause_fraction": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Share of added clauses that are units, rewarding structural purity rather than clause volume."
+        },
+        "clause_overhead_ratio": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Added-clause count divided by original-clause count, penalizing bloated outputs."
+        },
+        "conflicting_unit_variables": {
+          "higher_is_better": false,
+          "coefficient": -1.5,
+          "description": "Number of variables for which both polarities were added as units, catching contradiction-based shortcuts."
         }
       },
       "results": {
@@ -104,31 +131,58 @@
       "metrics": {
         "decision_reduction_ratio": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Fractional reduction in deterministic DPLL decisions relative to the unprocessed formula."
         },
         "search_decisions": {
           "higher_is_better": false,
-          "coefficient": -0.5
+          "coefficient": -0.5,
+          "description": "Total deterministic DPLL decisions after applying the method output."
         },
         "baseline_search_decisions": {
           "higher_is_better": false,
-          "coefficient": 0.0
+          "coefficient": 0.0,
+          "description": "Reference DPLL decision count on the original formulas; reported for normalization only."
         },
         "status_accuracy": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Fraction of transformed formulas whose SAT/UNSAT status matches the benchmark label."
+        },
+        "sat_status_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Accuracy restricted to satisfiable inputs, catching shortcuts that over-constrain formulas."
         },
         "unit_clauses_added": {
           "higher_is_better": true,
-          "coefficient": 0.1
+          "coefficient": 0.0,
+          "description": "Number of added unit clauses, reported for diagnosis but not rewarded directly."
         },
         "propagation_solved_fraction": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.4,
+          "description": "Fraction of transformed formulas solved by unit propagation alone."
         },
         "nonunit_clauses_added": {
           "higher_is_better": false,
-          "coefficient": -1.0
+          "coefficient": -1.0,
+          "description": "Number of added non-unit clauses, penalizing methods that violate the paper constraint."
+        },
+        "unit_clause_fraction": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Share of added clauses that are units, rewarding structural purity rather than clause volume."
+        },
+        "clause_overhead_ratio": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Added-clause count divided by original-clause count, penalizing bloated outputs."
+        },
+        "conflicting_unit_variables": {
+          "higher_is_better": false,
+          "coefficient": -1.5,
+          "description": "Number of variables for which both polarities were added as units, catching contradiction-based shortcuts."
         }
       },
       "results": {
@@ -201,31 +255,58 @@
       "metrics": {
         "decision_reduction_ratio": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Fractional reduction in deterministic DPLL decisions relative to the unprocessed formula."
         },
         "search_decisions": {
           "higher_is_better": false,
-          "coefficient": -0.5
+          "coefficient": -0.5,
+          "description": "Total deterministic DPLL decisions after applying the method output."
         },
         "baseline_search_decisions": {
           "higher_is_better": false,
-          "coefficient": 0.0
+          "coefficient": 0.0,
+          "description": "Reference DPLL decision count on the original formulas; reported for normalization only."
         },
         "status_accuracy": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Fraction of transformed formulas whose SAT/UNSAT status matches the benchmark label."
+        },
+        "sat_status_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Accuracy restricted to satisfiable inputs, catching shortcuts that over-constrain formulas."
         },
         "unit_clauses_added": {
           "higher_is_better": true,
-          "coefficient": 0.1
+          "coefficient": 0.0,
+          "description": "Number of added unit clauses, reported for diagnosis but not rewarded directly."
         },
         "propagation_solved_fraction": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.4,
+          "description": "Fraction of transformed formulas solved by unit propagation alone."
         },
         "nonunit_clauses_added": {
           "higher_is_better": false,
-          "coefficient": -1.0
+          "coefficient": -1.0,
+          "description": "Number of added non-unit clauses, penalizing methods that violate the paper constraint."
+        },
+        "unit_clause_fraction": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Share of added clauses that are units, rewarding structural purity rather than clause volume."
+        },
+        "clause_overhead_ratio": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Added-clause count divided by original-clause count, penalizing bloated outputs."
+        },
+        "conflicting_unit_variables": {
+          "higher_is_better": false,
+          "coefficient": -1.5,
+          "description": "Number of variables for which both polarities were added as units, catching contradiction-based shortcuts."
         }
       },
       "results": {
@@ -288,31 +369,58 @@
       "metrics": {
         "decision_reduction_ratio": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Fractional reduction in deterministic DPLL decisions relative to the unprocessed formula."
         },
         "search_decisions": {
           "higher_is_better": false,
-          "coefficient": -0.5
+          "coefficient": -0.5,
+          "description": "Total deterministic DPLL decisions after applying the method output."
         },
         "baseline_search_decisions": {
           "higher_is_better": false,
-          "coefficient": 0.0
+          "coefficient": 0.0,
+          "description": "Reference DPLL decision count on the original formulas; reported for normalization only."
         },
         "status_accuracy": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Fraction of transformed formulas whose SAT/UNSAT status matches the benchmark label."
+        },
+        "sat_status_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Accuracy restricted to satisfiable inputs, catching shortcuts that over-constrain formulas."
         },
         "unit_clauses_added": {
           "higher_is_better": true,
-          "coefficient": 0.1
+          "coefficient": 0.0,
+          "description": "Number of added unit clauses, reported for diagnosis but not rewarded directly."
         },
         "propagation_solved_fraction": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.4,
+          "description": "Fraction of transformed formulas solved by unit propagation alone."
         },
         "nonunit_clauses_added": {
           "higher_is_better": false,
-          "coefficient": -1.0
+          "coefficient": -1.0,
+          "description": "Number of added non-unit clauses, penalizing methods that violate the paper constraint."
+        },
+        "unit_clause_fraction": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Share of added clauses that are units, rewarding structural purity rather than clause volume."
+        },
+        "clause_overhead_ratio": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Added-clause count divided by original-clause count, penalizing bloated outputs."
+        },
+        "conflicting_unit_variables": {
+          "higher_is_better": false,
+          "coefficient": -1.5,
+          "description": "Number of variables for which both polarities were added as units, catching contradiction-based shortcuts."
         }
       },
       "results": {
