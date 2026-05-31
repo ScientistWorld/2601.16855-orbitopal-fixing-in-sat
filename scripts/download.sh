@@ -16,7 +16,8 @@
 
 set -e
 
-cd /home/user
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR/.."
 
 # The reproduction uses generated CNF instances; no external downloads are
 # required. Regenerate the tracked benchmark inputs idempotently.

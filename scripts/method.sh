@@ -8,7 +8,8 @@
 
 set -e
 
-cd /home/user
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR/.."
 
 python -m data.generate_benchmarks --out data/benchmarks
 mkdir -p tmp/runs/all_units tmp/runs/orbitopal_only tmp/runs/clausal_only tmp/runs/negation_only
