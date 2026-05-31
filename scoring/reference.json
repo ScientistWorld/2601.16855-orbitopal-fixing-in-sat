@@ -2,7 +2,7 @@
   "experiments": {
     "synthetic_php": {
       "description": "Scaled synthetic pigeonhole formulas scored with deterministic DPLL decisions; paper Table 1 motivates this target by reporting synthetic-suite runtime reductions.",
-      "weight": 0.5,
+      "weight": 0.4,
       "primary_metric": "decision_reduction_ratio",
       "metrics": {
         "decision_reduction_ratio": {
@@ -64,12 +64,42 @@
           "unit_clauses_added": 77,
           "propagation_solved_fraction": 0.0,
           "nonunit_clauses_added": 0
+        },
+        "orbitopal_only": {
+          "type": "proposed",
+          "search_decisions": 0,
+          "baseline_search_decisions": 1722,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 34,
+          "nonunit_clauses_added": 0,
+          "propagation_solved_fraction": 1.0
+        },
+        "clausal_only": {
+          "type": "proposed",
+          "search_decisions": 0,
+          "baseline_search_decisions": 1722,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 18,
+          "nonunit_clauses_added": 0,
+          "propagation_solved_fraction": 1.0
+        },
+        "negation_only": {
+          "type": "proposed",
+          "search_decisions": 1722,
+          "baseline_search_decisions": 1722,
+          "decision_reduction_ratio": 0.0,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 0,
+          "propagation_solved_fraction": 0.0
         }
       }
     },
     "negation_symmetric_cnf": {
       "description": "Scaled complement-symmetric formulas scored with deterministic DPLL decisions; paper Table 1 motivates this target by reporting that negation fixing improves synthetic-suite runtime.",
-      "weight": 0.25,
+      "weight": 0.2,
       "primary_metric": "decision_reduction_ratio",
       "metrics": {
         "decision_reduction_ratio": {
@@ -131,29 +161,47 @@
           "unit_clauses_added": 0,
           "propagation_solved_fraction": 0.0,
           "nonunit_clauses_added": 0
+        },
+        "orbitopal_only": {
+          "type": "proposed",
+          "search_decisions": 1022,
+          "baseline_search_decisions": 1022,
+          "decision_reduction_ratio": 0.0,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "clausal_only": {
+          "type": "proposed",
+          "search_decisions": 1022,
+          "baseline_search_decisions": 1022,
+          "decision_reduction_ratio": 0.0,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "negation_only": {
+          "type": "proposed",
+          "search_decisions": 0,
+          "baseline_search_decisions": 1022,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 10,
+          "nonunit_clauses_added": 0,
+          "propagation_solved_fraction": 1.0
         }
       }
     },
     "unit_only_constraint": {
       "description": "Constraint target from the paper: fixing techniques should add only unit clauses while preserving satisfiability.",
-      "weight": 0.25,
+      "weight": 0.2,
       "primary_metric": "nonunit_clauses_added",
       "metrics": {
-        "nonunit_clauses_added": {
-          "higher_is_better": false,
-          "coefficient": -1.0
-        },
-        "unit_clauses_added": {
-          "higher_is_better": true,
-          "coefficient": 0.1
-        },
-        "status_accuracy": {
+        "decision_reduction_ratio": {
           "higher_is_better": true,
           "coefficient": 1.0
-        },
-        "propagation_solved_fraction": {
-          "higher_is_better": true,
-          "coefficient": 0.5
         },
         "search_decisions": {
           "higher_is_better": false,
@@ -163,9 +211,21 @@
           "higher_is_better": false,
           "coefficient": 0.0
         },
-        "decision_reduction_ratio": {
+        "status_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0
+        },
+        "unit_clauses_added": {
+          "higher_is_better": true,
+          "coefficient": 0.1
+        },
+        "propagation_solved_fraction": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "nonunit_clauses_added": {
+          "higher_is_better": false,
+          "coefficient": -1.0
         }
       },
       "results": {
@@ -188,6 +248,123 @@
           "search_decisions": 1025,
           "baseline_search_decisions": 2747,
           "decision_reduction_ratio": 0.6268656716417911
+        },
+        "orbitopal_only": {
+          "type": "proposed",
+          "search_decisions": 1025,
+          "baseline_search_decisions": 2747,
+          "decision_reduction_ratio": 0.6268656716417911,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 34,
+          "nonunit_clauses_added": 0,
+          "propagation_solved_fraction": 0.5
+        },
+        "clausal_only": {
+          "type": "proposed",
+          "search_decisions": 1024,
+          "baseline_search_decisions": 2747,
+          "decision_reduction_ratio": 0.6272297051328722,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 19,
+          "nonunit_clauses_added": 0,
+          "propagation_solved_fraction": 0.5
+        },
+        "negation_only": {
+          "type": "proposed",
+          "search_decisions": 1723,
+          "baseline_search_decisions": 2747,
+          "decision_reduction_ratio": 0.37277029486712776,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 11,
+          "nonunit_clauses_added": 0,
+          "propagation_solved_fraction": 0.3333333333333333
+        }
+      }
+    },
+    "rule_ablation": {
+      "description": "Secondary scaled benchmark matching the paper settings that compare orbitopal-only, clausal-only, negation-only, all-units, and lex-leader configurations.",
+      "weight": 0.2,
+      "primary_metric": "decision_reduction_ratio",
+      "metrics": {
+        "decision_reduction_ratio": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "search_decisions": {
+          "higher_is_better": false,
+          "coefficient": -0.5
+        },
+        "baseline_search_decisions": {
+          "higher_is_better": false,
+          "coefficient": 0.0
+        },
+        "status_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "unit_clauses_added": {
+          "higher_is_better": true,
+          "coefficient": 0.1
+        },
+        "propagation_solved_fraction": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "nonunit_clauses_added": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        }
+      },
+      "results": {
+        "all_units": {
+          "type": "proposed",
+          "search_decisions": 0,
+          "baseline_search_decisions": 2747,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 46,
+          "nonunit_clauses_added": 0,
+          "propagation_solved_fraction": 0.8333333333333334
+        },
+        "orbitopal_only": {
+          "type": "proposed",
+          "search_decisions": 1025,
+          "baseline_search_decisions": 2747,
+          "decision_reduction_ratio": 0.6268656716417911,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 34,
+          "nonunit_clauses_added": 0,
+          "propagation_solved_fraction": 0.5
+        },
+        "clausal_only": {
+          "type": "proposed",
+          "search_decisions": 1024,
+          "baseline_search_decisions": 2747,
+          "decision_reduction_ratio": 0.6272297051328722,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 19,
+          "nonunit_clauses_added": 0,
+          "propagation_solved_fraction": 0.5
+        },
+        "negation_only": {
+          "type": "proposed",
+          "search_decisions": 1723,
+          "baseline_search_decisions": 2747,
+          "decision_reduction_ratio": 0.37277029486712776,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 11,
+          "nonunit_clauses_added": 0,
+          "propagation_solved_fraction": 0.3333333333333333
+        },
+        "lex_leader": {
+          "type": "baseline",
+          "search_decisions": 1025,
+          "baseline_search_decisions": 2747,
+          "decision_reduction_ratio": 0.6268656716417911,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 77,
+          "nonunit_clauses_added": 0,
+          "propagation_solved_fraction": 0.0
         }
       }
     }

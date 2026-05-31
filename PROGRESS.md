@@ -13,9 +13,11 @@
 
 - On compact PHP instances, `all_units` reduced deterministic DPLL decisions from 1722 to 0, with status accuracy 1.0 and zero non-unit clauses added.
 - On the complement-symmetric CNF instance, `all_units` reduced deterministic DPLL decisions from 1022 to 0 by applying negation fixing.
+- The expanded rule ablation now runs `orbitopal_only`, `clausal_only`, and `negation_only` alongside `all_units` and `lex_leader`; the combined `all_units` setting is strongest on the compact aggregate, reducing decisions from 2747 to 0.
 - Across all generated constraint instances, `all_units` added 46 unit clauses, zero non-unit clauses, preserved all expected SAT/UNSAT statuses, and solved 83.3% of instances by unit propagation alone.
 - The paper's Table 1 synthetic-suite reference reports base CaDiCaL average runtime 3138.6 seconds, all-units 1250.0 seconds, and lex-leader 1486.6 seconds. This reproduction uses decision counts rather than wall-clock runtime for hardware-independent scoring.
 - `scoring/reference.json` uses the scaled benchmark decision-count targets for primary metric consistency; the original paper wall-clock values are documented here and in the briefing.
+- Audit note: the reference file is used as a scaled benchmark reference for automated validation, while the paper's original Table 1 wall-clock values are recorded in documentation because wall-clock speed is not a stable gym score.
 
 ## Remaining
 

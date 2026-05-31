@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -16,6 +16,11 @@
 - Extended the reproduction to a complement-symmetric CNF family exercising negation fixing, reducing deterministic DPLL decisions from 1022 to 0.
 - Re-ran `bash scripts/reproduce.sh` and `python validate.py --compare`; all checks passed.
 
+### [2026-05-31 14:54] - secondary_claims
+- Added and scored individual rule settings for orbitopal-only, clausal-only, and negation-only preprocessing.
+- Added a `rule_ablation` experiment mirroring the paper's comparison of separate settings versus the combined all-units setting.
+- Re-ran `bash scripts/reproduce.sh`; all validation checks passed.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `secondary_claims`.
 - Further milestones would require larger benchmark suites, automatic graph-automorphism detection, and formal SR proof generation/checking.

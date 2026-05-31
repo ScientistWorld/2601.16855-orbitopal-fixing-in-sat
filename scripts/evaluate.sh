@@ -26,9 +26,9 @@ cd /home/user
 
 mkdir -p scoring
 
-METHODS="${1:-all_units,lex_leader}"
-if [ "$METHODS" = "all_units" ] && [ -d tmp/runs/lex_leader ]; then
-  METHODS="all_units,lex_leader"
+METHODS="${1:-all_units,orbitopal_only,clausal_only,negation_only,lex_leader}"
+if [ "$METHODS" = "all_units,orbitopal_only,clausal_only,negation_only" ] && [ -d tmp/runs/lex_leader ]; then
+  METHODS="all_units,orbitopal_only,clausal_only,negation_only,lex_leader"
 fi
 
 python -m eval.evaluate_outputs \
