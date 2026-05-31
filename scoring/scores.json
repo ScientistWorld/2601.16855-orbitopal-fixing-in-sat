@@ -4,19 +4,41 @@
       "results": {
         "all_units": {
           "search_decisions": 0,
-          "baseline_search_decisions": 284,
+          "baseline_search_decisions": 1722,
           "decision_reduction_ratio": 1.0,
           "status_accuracy": 1.0,
-          "unit_clauses_added": 18,
+          "unit_clauses_added": 34,
           "nonunit_clauses_added": 0,
           "propagation_solved_fraction": 1.0
         },
         "lex_leader": {
           "search_decisions": 0,
-          "baseline_search_decisions": 284,
+          "baseline_search_decisions": 1722,
           "decision_reduction_ratio": 1.0,
           "status_accuracy": 1.0,
-          "unit_clauses_added": 41,
+          "unit_clauses_added": 77,
+          "nonunit_clauses_added": 0,
+          "propagation_solved_fraction": 0.0
+        }
+      }
+    },
+    "negation_symmetric_cnf": {
+      "results": {
+        "all_units": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 1022,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 10,
+          "nonunit_clauses_added": 0,
+          "propagation_solved_fraction": 1.0
+        },
+        "lex_leader": {
+          "search_decisions": 1022,
+          "baseline_search_decisions": 1022,
+          "decision_reduction_ratio": 0.0,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 0,
           "nonunit_clauses_added": 0,
           "propagation_solved_fraction": 0.0
         }
@@ -26,19 +48,19 @@
       "results": {
         "all_units": {
           "search_decisions": 0,
-          "baseline_search_decisions": 287,
+          "baseline_search_decisions": 2747,
           "decision_reduction_ratio": 1.0,
           "status_accuracy": 1.0,
-          "unit_clauses_added": 20,
+          "unit_clauses_added": 46,
           "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.75
+          "propagation_solved_fraction": 0.8333333333333334
         },
         "lex_leader": {
-          "search_decisions": 3,
-          "baseline_search_decisions": 287,
-          "decision_reduction_ratio": 0.9895470383275261,
+          "search_decisions": 1025,
+          "baseline_search_decisions": 2747,
+          "decision_reduction_ratio": 0.6268656716417911,
           "status_accuracy": 1.0,
-          "unit_clauses_added": 41,
+          "unit_clauses_added": 77,
           "nonunit_clauses_added": 0,
           "propagation_solved_fraction": 0.0
         }

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -12,5 +12,13 @@
 - Implemented orbitopal fixing, clausal fixing, and negation fixing over generated SAT benchmarks with explicit symmetry metadata.
 - Added a deterministic DPLL evaluator that reads transformed CNF outputs and reports search reductions plus the unit-only constraint.
 - Ran `bash scripts/reproduce.sh` locally; it produced `scoring/scores.json` and `python validate.py --compare` passed.
+
+### [2026-05-31 00:00] - core_claim
+- Reproduced the central claim on compact pigeonhole formulas: the all-units method preserves UNSAT, adds no non-unit clauses, and reduces deterministic DPLL decisions to zero through unit propagation.
+- Included the unit-only structural constraint in `unit_only_constraint`, with `nonunit_clauses_added = 0`.
+
+### [2026-05-31 00:00] - core_claim_plus
+- Added a larger pigeonhole instance and a complement-symmetric CNF family exercising negation fixing.
+- Re-ran `bash scripts/reproduce.sh`; all three scored experiments passed validation and `all_units` improved search on both synthetic settings.
 
 ## Stop Justification

@@ -8,8 +8,9 @@ from eval.sat_utils import dpll_solve, read_dimacs
 
 
 EXPERIMENTS = {
-    "synthetic_php": ["php_5_4", "php_6_5"],
-    "unit_only_constraint": ["php_5_4", "php_6_5", "symmetric_choice_8", "negation_pair"],
+    "synthetic_php": ["php_5_4", "php_6_5", "php_7_6"],
+    "negation_symmetric_cnf": ["complete_forbidden_10"],
+    "unit_only_constraint": ["php_5_4", "php_6_5", "php_7_6", "symmetric_choice_8", "negation_pair", "complete_forbidden_10"],
 }
 
 

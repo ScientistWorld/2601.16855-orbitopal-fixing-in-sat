@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 from itertools import combinations
+from itertools import product
 
 from eval.sat_utils import write_dimacs
 
@@ -72,6 +73,24 @@ def negation_pair() -> tuple[int, list[tuple[int, ...]], dict]:
     return 2, clauses, metadata
 
 
+def complete_forbidden(nvars: int) -> tuple[int, list[tuple[int, ...]], dict]:
+    # Contains one clause falsified by each complete assignment. This compactly
+    # creates an UNSAT formula invariant under independently complementing any
+    # variable, so negation fixing can choose one polarity per variable.
+    clauses = [
+        tuple(-(idx + 1) if bit else (idx + 1) for idx, bit in enumerate(bits))
+        for bits in product([False, True], repeat=nvars)
+    ]
+    metadata = {
+        "family": "complete_forbidden",
+        "expected_status": "UNSAT",
+        "variables": {i: f"z_{i}" for i in range(1, nvars + 1)},
+        "row_symmetric_matrices": [],
+        "generators": [{str(i): -i} for i in range(1, nvars + 1)],
+    }
+    return nvars, clauses, metadata
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="data/benchmarks")
@@ -82,8 +101,10 @@ def main() -> None:
     instances = {
         "php_5_4": pigeonhole(5, 4),
         "php_6_5": pigeonhole(6, 5),
+        "php_7_6": pigeonhole(7, 6),
         "symmetric_choice_8": symmetric_choice(8),
         "negation_pair": negation_pair(),
+        "complete_forbidden_10": complete_forbidden(10),
     }
     manifest = {}
     for name, (nvars, clauses, metadata) in instances.items():

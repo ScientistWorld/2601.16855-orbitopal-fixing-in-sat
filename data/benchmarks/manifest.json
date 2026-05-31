@@ -9,6 +9,11 @@
     "metadata": "data/benchmarks/php_6_5.json",
     "expected_status": "UNSAT"
   },
+  "php_7_6": {
+    "cnf": "data/benchmarks/php_7_6.cnf",
+    "metadata": "data/benchmarks/php_7_6.json",
+    "expected_status": "UNSAT"
+  },
   "symmetric_choice_8": {
     "cnf": "data/benchmarks/symmetric_choice_8.cnf",
     "metadata": "data/benchmarks/symmetric_choice_8.json",
@@ -17,6 +22,11 @@
   "negation_pair": {
     "cnf": "data/benchmarks/negation_pair.cnf",
     "metadata": "data/benchmarks/negation_pair.json",
+    "expected_status": "UNSAT"
+  },
+  "complete_forbidden_10": {
+    "cnf": "data/benchmarks/complete_forbidden_10.cnf",
+    "metadata": "data/benchmarks/complete_forbidden_10.json",
     "expected_status": "UNSAT"
   }
 }

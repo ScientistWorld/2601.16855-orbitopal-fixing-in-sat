@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: method_runs
-notes: "CPU smoke job: run the full generated SAT benchmark reproduction and validate scores inside the container."
+milestone: core_claim_plus
+notes: "CPU smoke job for the expanded reproduction: generated PHP plus complement-symmetric CNF settings, followed by validation."
