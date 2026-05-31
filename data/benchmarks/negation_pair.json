@@ -1,0 +1,15 @@
+{
+  "family": "negation_orbit",
+  "expected_status": "UNSAT",
+  "variables": {
+    "1": "x",
+    "2": "y"
+  },
+  "row_symmetric_matrices": [],
+  "generators": [
+    {
+      "1": -1,
+      "2": 2
+    }
+  ]
+}

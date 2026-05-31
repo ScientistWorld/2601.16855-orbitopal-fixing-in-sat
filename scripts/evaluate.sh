@@ -26,5 +26,13 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+METHODS="${1:-all_units,lex_leader}"
+if [ "$METHODS" = "all_units" ] && [ -d tmp/runs/lex_leader ]; then
+  METHODS="all_units,lex_leader"
+fi
+
+python -m eval.evaluate_outputs \
+  --manifest data/benchmarks/manifest.json \
+  --run-dir tmp/runs \
+  --methods "$METHODS" \
+  --out scoring/scores.json

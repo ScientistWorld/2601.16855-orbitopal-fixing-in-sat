@@ -17,4 +17,23 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+python -m data.generate_benchmarks --out data/benchmarks
+mkdir -p tmp/runs/lex_leader
+
+python - <<'PY'
+import json
+import subprocess
+from pathlib import Path
+
+manifest = json.loads(Path("data/benchmarks/manifest.json").read_text())
+for name, item in manifest.items():
+    subprocess.check_call([
+        "python", "-m", "baseline.lex_leader",
+        "--cnf", item["cnf"],
+        "--metadata", item["metadata"],
+        "--out-cnf", f"tmp/runs/lex_leader/{name}.cnf",
+        "--report", f"tmp/runs/lex_leader/{name}.json",
+    ])
+PY
+
+bash scripts/evaluate.sh lex_leader

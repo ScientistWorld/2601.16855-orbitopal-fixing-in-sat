@@ -1,0 +1,48 @@
+{
+  "experiments": {
+    "synthetic_php": {
+      "results": {
+        "all_units": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 284,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 18,
+          "nonunit_clauses_added": 0,
+          "propagation_solved_fraction": 1.0
+        },
+        "lex_leader": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 284,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 41,
+          "nonunit_clauses_added": 0,
+          "propagation_solved_fraction": 0.0
+        }
+      }
+    },
+    "unit_only_constraint": {
+      "results": {
+        "all_units": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 287,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 20,
+          "nonunit_clauses_added": 0,
+          "propagation_solved_fraction": 0.75
+        },
+        "lex_leader": {
+          "search_decisions": 3,
+          "baseline_search_decisions": 287,
+          "decision_reduction_ratio": 0.9895470383275261,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 41,
+          "nonunit_clauses_added": 0,
+          "propagation_solved_fraction": 0.0
+        }
+      }
+    }
+  }
+}

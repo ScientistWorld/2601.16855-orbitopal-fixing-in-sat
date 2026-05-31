@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+SAT solvers can waste large parts of their search on assignments that are equivalent under formula symmetries. The research question is how to reduce that redundant search before solving while preserving satisfiability and keeping the transformed formula friendly to modern proof-producing SAT workflows.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Better symmetry handling can turn hard combinatorial formulas into easy ones, but a practical transformation must not damage solver heuristics or proof checking. A reusable benchmark should measure both the search reduction and whether the transformed formulas keep the promised lightweight structure.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system transforms symmetry-rich CNF formulas into equisatisfiable CNF formulas that require fewer solver decisions, preserve the SAT/UNSAT answer, and avoid adding large structured clauses that could slow downstream solving or proof checking.
