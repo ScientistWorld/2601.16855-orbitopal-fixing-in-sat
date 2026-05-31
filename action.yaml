@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Completed compact secondary-claims reproduction; hardened evaluator against missing output fallbacks and re-ran scripts/reproduce.sh successfully."
+notes: "Final verification passed; default scores now include all structural metrics and documentation was tightened for gym use."

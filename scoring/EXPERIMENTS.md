@@ -10,4 +10,4 @@ Tests whether the preprocessing output keeps the structural constraint emphasize
 Tests whether a preprocessing system can reduce search effort on formulas with complement symmetry. This gives the benchmark a second synthetic condition beyond assignment-style pigeonhole formulas.
 
 ## rule_ablation
-Compares the combined configuration with the individual fixing-rule configurations on the compact generated benchmark set. This mirrors the paper's setting-level comparison at a smaller scale and checks whether the combined approach covers the strengths of the separate rules.
+Compares a combined preprocessing configuration with narrower component configurations and a structured-clause baseline on the compact generated benchmark set. This checks whether the strongest setting covers multiple sources of symmetry while preserving the same output and correctness requirements.

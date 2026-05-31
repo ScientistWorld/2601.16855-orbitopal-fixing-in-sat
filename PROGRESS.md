@@ -28,6 +28,7 @@
 - The latest local standalone scoring command was `bash scripts/evaluate.sh all_units,orbitopal_only,clausal_only,negation_only,lex_leader && python validate.py --compare`; it passed and produced the scored experiments summarized in `scoring/scores.json`.
 - The latest container run produced the same four scored experiment groups: `synthetic_php`, `negation_symmetric_cnf`, `rule_ablation`, and `unit_only_constraint`.
 - The latest local end-to-end verification after evaluator hardening was `bash scripts/reproduce.sh`; it regenerated baseline/method artifacts and `validate.py --compare` reported all checks passed.
+- Final verification updated `scores.json` to include `unit_clause_fraction`, `clause_overhead_ratio`, and `conflicting_unit_variables`, matching the nonzero structural metrics in `reference.json`.
 
 ## Remaining
 

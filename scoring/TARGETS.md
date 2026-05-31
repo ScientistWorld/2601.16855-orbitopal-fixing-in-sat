@@ -16,6 +16,6 @@ Tests whether preprocessing reduces search on formulas whose satisfying space is
 - **Run**: `bash scripts/reproduce.sh` or `bash scripts/evaluate.sh all_units`
 
 ## Secondary: rule_ablation
-Tests the paper's separate settings for orbitopal-only, clausal-only, negation-only, all-units, and lex-leader preprocessing.
+Tests separate preprocessing variants and a structured-clause baseline on the same benchmark family.
 - **Metric**: `decision_reduction_ratio` (higher is better), with `status_accuracy` and `nonunit_clauses_added` as safeguards
-- **Run**: `bash scripts/reproduce.sh` or `bash scripts/evaluate.sh all_units,orbitopal_only,clausal_only,negation_only,lex_leader`
+- **Run**: `bash scripts/reproduce.sh` or `bash scripts/evaluate.sh <comma-separated method names>`

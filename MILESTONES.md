@@ -27,5 +27,10 @@
 - Hardened `scripts/evaluate.sh`'s default evaluator so missing transformed CNFs or reports fail instead of falling back to the original benchmark.
 - Re-ran `bash scripts/reproduce.sh`; the baseline, method, and validation pipeline still pass end to end.
 
+### [2026-05-31 15:45] - secondary_claims
+- Final verification kept the `secondary_claims` milestone.
+- Tightened method-agnostic documentation and made default `scores.json` include all structural metrics with nonzero coefficients in `reference.json`.
+- Re-ran `bash scripts/reproduce.sh` and `python validate.py --compare`; both passed.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.

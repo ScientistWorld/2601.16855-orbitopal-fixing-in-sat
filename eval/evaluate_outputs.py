@@ -2,9 +2,10 @@ from __future__ import annotations
 
 import argparse
 import json
+from collections import Counter
 from pathlib import Path
 
-from eval.sat_utils import dpll_solve, read_dimacs
+from eval.sat_utils import dpll_solve, read_dimacs, unit_propagate
 
 
 EXPERIMENTS = {
@@ -21,12 +22,50 @@ def load_report(path: Path) -> dict:
     return json.loads(path.read_text())
 
 
+def canonical_clause(clause: tuple[int, ...]) -> tuple[int, ...]:
+    return tuple(sorted(clause, key=lambda lit: (abs(lit), lit < 0)))
+
+
+def added_clauses(
+    base_clauses: list[tuple[int, ...]], out_clauses: list[tuple[int, ...]]
+) -> Counter[tuple[int, ...]]:
+    base = Counter(canonical_clause(clause) for clause in base_clauses)
+    out = Counter(canonical_clause(clause) for clause in out_clauses)
+    return out - base
+
+
+def structural_metrics(base_clauses: list[tuple[int, ...]], out_clauses: list[tuple[int, ...]]) -> dict:
+    added = added_clauses(base_clauses, out_clauses)
+    unit_count = 0
+    nonunit_count = 0
+    unit_literals: list[int] = []
+    for clause, count in added.items():
+        if len(clause) == 1:
+            unit_count += count
+            unit_literals.extend([clause[0]] * count)
+        else:
+            nonunit_count += count
+
+    added_total = unit_count + nonunit_count
+    conflicting_vars = {abs(lit) for lit in unit_literals if -lit in unit_literals}
+    return {
+        "unit_clauses_added": unit_count,
+        "nonunit_clauses_added": nonunit_count,
+        "unit_clause_fraction": unit_count / added_total if added_total else 1.0,
+        "clause_overhead_ratio": added_total / len(base_clauses) if base_clauses else 0.0,
+        "conflicting_unit_variables": len(conflicting_vars),
+    }
+
+
 def score_method(method: str, run_dir: Path, manifest: dict, instances: list[str]) -> dict:
     base_decisions = []
     method_decisions = []
     statuses = []
-    units = []
-    nonunits = []
+    unit_counts = []
+    nonunit_counts = []
+    unit_fractions = []
+    overhead_ratios = []
+    conflict_counts = []
     propagation_solves = 0
     for name in instances:
         base_n, base_clauses = read_dimacs(manifest[name]["cnf"])
@@ -34,15 +73,21 @@ def score_method(method: str, run_dir: Path, manifest: dict, instances: list[str
         out_cnf = run_dir / method / f"{name}.cnf"
         if not out_cnf.exists():
             raise FileNotFoundError(f"Missing method output for {method}: {out_cnf}")
-        report = load_report(run_dir / method / f"{name}.json")
+        load_report(run_dir / method / f"{name}.json")
         nvars, clauses = read_dimacs(out_cnf)
         solved = dpll_solve(clauses, nvars, decision_limit=500_000)
+        structure = structural_metrics(base_clauses, clauses)
+        propagation_status, _, _, _ = unit_propagate(clauses)
+
         base_decisions.append(base.decisions)
         method_decisions.append(solved.decisions)
         statuses.append(solved.status == manifest[name]["expected_status"])
-        units.append(report.get("unit_clauses_added", 0))
-        nonunits.append(report.get("nonunit_clauses_added", 0))
-        if report.get("unit_propagation_status") == manifest[name]["expected_status"]:
+        unit_counts.append(structure["unit_clauses_added"])
+        nonunit_counts.append(structure["nonunit_clauses_added"])
+        unit_fractions.append(structure["unit_clause_fraction"])
+        overhead_ratios.append(structure["clause_overhead_ratio"])
+        conflict_counts.append(structure["conflicting_unit_variables"])
+        if propagation_status == manifest[name]["expected_status"]:
             propagation_solves += 1
     total_base = sum(base_decisions)
     total_method = sum(method_decisions)
@@ -51,8 +96,11 @@ def score_method(method: str, run_dir: Path, manifest: dict, instances: list[str
         "baseline_search_decisions": total_base,
         "decision_reduction_ratio": (total_base - total_method) / total_base if total_base else 0.0,
         "status_accuracy": sum(statuses) / len(statuses),
-        "unit_clauses_added": sum(units),
-        "nonunit_clauses_added": sum(nonunits),
+        "unit_clauses_added": sum(unit_counts),
+        "nonunit_clauses_added": sum(nonunit_counts),
+        "unit_clause_fraction": sum(unit_fractions) / len(unit_fractions),
+        "clause_overhead_ratio": sum(overhead_ratios) / len(overhead_ratios),
+        "conflicting_unit_variables": sum(conflict_counts),
         "propagation_solved_fraction": propagation_solves / len(instances),
     }
 

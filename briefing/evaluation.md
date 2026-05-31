@@ -6,7 +6,7 @@ The gym uses a deterministic DPLL solver with unit propagation and reports machi
 
 ## Baselines and Targets
 
-The paper reports Table 1 averages on large benchmark suites. For the synthetic suite, base CaDiCaL averages 3138.6 seconds, the all-unit setting averages 1250.0 seconds, and lex-leader averages 1486.6 seconds. This reproduction uses compact generated CNF instances and records reference targets on that scaled benchmark using solver decisions so results are hardware-independent.
+The paper reports Table 1 averages on large benchmark suites. For the synthetic suite, the unmodified solver averages 3138.6 seconds, the proposed lightweight preprocessing setting averages 1250.0 seconds, and a structured-clause preprocessing baseline averages 1486.6 seconds. This reproduction uses compact generated CNF instances and records reference targets on that scaled benchmark using solver decisions so results are hardware-independent.
 
 ## Evaluation Protocol
 
