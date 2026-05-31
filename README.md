@@ -121,12 +121,39 @@ Run `bash scripts/reproduce.sh` to generate benchmark CNFs, transform them, and 
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 4m | **GPU**: 0.0h
+- **Jobs**: 1 total (1 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-31 14:48] - method_runs
+- Implemented the paper's three unit-fixing rules: orbitopal fixing, clausal fixing, and negation fixing.
+- Added generated CNF benchmarks with explicit symmetry metadata and verified the method runs end to end.
+
+### [2026-05-31 14:50] - core_claim
+- Reproduced the central claim on compact pigeonhole formulas: symmetry-aware unit fixing preserves UNSAT status and reduces deterministic DPLL decisions from 1722 to 0.
+- Verified the paper's structural constraint by adding zero non-unit clauses.
+
+### [2026-05-31 14:51] - core_claim_plus
+- Extended the reproduction to a complement-symmetric CNF family exercising negation fixing, reducing deterministic DPLL decisions from 1022 to 0.
+- Re-ran `bash scripts/reproduce.sh` and `python validate.py --compare`; all checks passed.
+
+### [2026-05-31 14:54] - secondary_claims
+- Added and scored individual rule settings for orbitopal-only, clausal-only, and negation-only preprocessing.
+- Added a `rule_ablation` experiment mirroring the paper's comparison of separate settings versus the combined all-units setting.
+- Re-ran `bash scripts/reproduce.sh`; all validation checks passed.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: secondary_claims**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `secondary_claims`.

@@ -23,4 +23,3 @@
 
 ## Stop Justification
 - Completed at milestone `secondary_claims`.
-- Further milestones would require larger benchmark suites, automatic graph-automorphism detection, and formal SR proof generation/checking.
