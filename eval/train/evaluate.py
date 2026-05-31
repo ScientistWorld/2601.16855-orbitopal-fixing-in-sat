@@ -71,8 +71,7 @@ def score_method(method: str, run_dir: Path, manifest: dict, instances: list[str
     statuses = []
     unit_counts = []
     nonunit_counts = []
-    unit_fractions = []
-    overhead_ratios = []
+    base_clause_counts = []
     conflict_counts = []
     propagation_solves = 0
 
@@ -93,23 +92,26 @@ def score_method(method: str, run_dir: Path, manifest: dict, instances: list[str
         statuses.append(solved.status == manifest[name]["expected_status"])
         unit_counts.append(structure["unit_clauses_added"])
         nonunit_counts.append(structure["nonunit_clauses_added"])
-        unit_fractions.append(structure["unit_clause_fraction"])
-        overhead_ratios.append(structure["clause_overhead_ratio"])
+        base_clause_counts.append(len(base_clauses))
         conflict_counts.append(structure["conflicting_unit_variables"])
         if propagation_status == manifest[name]["expected_status"]:
             propagation_solves += 1
 
     total_base = sum(base_decisions)
     total_method = sum(method_decisions)
+    total_units = sum(unit_counts)
+    total_nonunits = sum(nonunit_counts)
+    total_added = total_units + total_nonunits
+    total_base_clauses = sum(base_clause_counts)
     return {
         "search_decisions": total_method,
         "baseline_search_decisions": total_base,
         "decision_reduction_ratio": (total_base - total_method) / total_base if total_base else 0.0,
         "status_accuracy": sum(statuses) / len(statuses),
-        "unit_clauses_added": sum(unit_counts),
-        "nonunit_clauses_added": sum(nonunit_counts),
-        "unit_clause_fraction": sum(unit_fractions) / len(unit_fractions),
-        "clause_overhead_ratio": sum(overhead_ratios) / len(overhead_ratios),
+        "unit_clauses_added": total_units,
+        "nonunit_clauses_added": total_nonunits,
+        "unit_clause_fraction": total_units / total_added if total_added else 1.0,
+        "clause_overhead_ratio": total_added / total_base_clauses if total_base_clauses else 0.0,
         "conflicting_unit_variables": sum(conflict_counts),
         "propagation_solved_fraction": propagation_solves / len(instances),
     }

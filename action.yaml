@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: secondary_claims
-notes: "Final verification passed; default scores now include all structural metrics and documentation was tightened for gym use."
+notes: "CPU verification after fixing experiment-level aggregation for unit-only structural metrics."

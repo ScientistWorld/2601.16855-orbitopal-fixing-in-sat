@@ -65,7 +65,10 @@
           "status_accuracy": 1.0,
           "unit_clauses_added": 0,
           "propagation_solved_fraction": 0.0,
-          "nonunit_clauses_added": 0
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0,
+          "conflicting_unit_variables": 0
         },
         "all_units": {
           "type": "proposed",
@@ -75,7 +78,10 @@
           "status_accuracy": 1.0,
           "unit_clauses_added": 34,
           "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 1.0
+          "propagation_solved_fraction": 1.0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.13127413127413126,
+          "conflicting_unit_variables": 0
         },
         "lex_leader": {
           "type": "baseline",
@@ -85,7 +91,10 @@
           "status_accuracy": 1.0,
           "unit_clauses_added": 0,
           "nonunit_clauses_added": 198,
-          "propagation_solved_fraction": 0.0
+          "propagation_solved_fraction": 0.0,
+          "unit_clause_fraction": 0.0,
+          "clause_overhead_ratio": 0.7644787644787645,
+          "conflicting_unit_variables": 0
         },
         "orbitopal_only": {
           "type": "proposed",
@@ -95,7 +104,10 @@
           "status_accuracy": 1.0,
           "unit_clauses_added": 34,
           "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 1.0
+          "propagation_solved_fraction": 1.0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.13127413127413126,
+          "conflicting_unit_variables": 0
         },
         "clausal_only": {
           "type": "proposed",
@@ -105,7 +117,10 @@
           "status_accuracy": 1.0,
           "unit_clauses_added": 3,
           "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.0
+          "propagation_solved_fraction": 0.0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.011583011583011582,
+          "conflicting_unit_variables": 0
         },
         "negation_only": {
           "type": "proposed",
@@ -115,7 +130,10 @@
           "status_accuracy": 1.0,
           "unit_clauses_added": 0,
           "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.0
+          "propagation_solved_fraction": 0.0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0,
+          "conflicting_unit_variables": 0
         }
       }
     },
@@ -184,7 +202,10 @@
           "status_accuracy": 1.0,
           "unit_clauses_added": 0,
           "propagation_solved_fraction": 0.0,
-          "nonunit_clauses_added": 0
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0,
+          "conflicting_unit_variables": 0
         },
         "all_units": {
           "type": "proposed",
@@ -194,7 +215,10 @@
           "status_accuracy": 1.0,
           "unit_clauses_added": 10,
           "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 1.0
+          "propagation_solved_fraction": 1.0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.009765625,
+          "conflicting_unit_variables": 0
         },
         "lex_leader": {
           "type": "baseline",
@@ -204,7 +228,10 @@
           "status_accuracy": 1.0,
           "unit_clauses_added": 0,
           "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.0
+          "propagation_solved_fraction": 0.0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0,
+          "conflicting_unit_variables": 0
         },
         "orbitopal_only": {
           "type": "proposed",
@@ -214,7 +241,10 @@
           "status_accuracy": 1.0,
           "unit_clauses_added": 0,
           "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.0
+          "propagation_solved_fraction": 0.0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0,
+          "conflicting_unit_variables": 0
         },
         "clausal_only": {
           "type": "proposed",
@@ -224,7 +254,10 @@
           "status_accuracy": 1.0,
           "unit_clauses_added": 0,
           "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.0
+          "propagation_solved_fraction": 0.0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0,
+          "conflicting_unit_variables": 0
         },
         "negation_only": {
           "type": "proposed",
@@ -234,7 +267,10 @@
           "status_accuracy": 1.0,
           "unit_clauses_added": 10,
           "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 1.0
+          "propagation_solved_fraction": 1.0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.009765625,
+          "conflicting_unit_variables": 0
         }
       }
     },
@@ -303,7 +339,10 @@
           "status_accuracy": 1.0,
           "unit_clauses_added": 46,
           "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.8333333333333334
+          "propagation_solved_fraction": 0.8333333333333334,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.03571428571428571,
+          "conflicting_unit_variables": 0
         },
         "lex_leader": {
           "type": "baseline",
@@ -313,7 +352,10 @@
           "status_accuracy": 1.0,
           "unit_clauses_added": 0,
           "nonunit_clauses_added": 198,
-          "propagation_solved_fraction": 0.0
+          "propagation_solved_fraction": 0.0,
+          "unit_clause_fraction": 0.0,
+          "clause_overhead_ratio": 0.15372670807453417,
+          "conflicting_unit_variables": 0
         },
         "orbitopal_only": {
           "type": "proposed",
@@ -323,7 +365,10 @@
           "status_accuracy": 1.0,
           "unit_clauses_added": 34,
           "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.5
+          "propagation_solved_fraction": 0.5,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.026397515527950312,
+          "conflicting_unit_variables": 0
         },
         "clausal_only": {
           "type": "proposed",
@@ -333,7 +378,10 @@
           "status_accuracy": 1.0,
           "unit_clauses_added": 4,
           "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.0
+          "propagation_solved_fraction": 0.0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.003105590062111801,
+          "conflicting_unit_variables": 0
         },
         "negation_only": {
           "type": "proposed",
@@ -343,7 +391,10 @@
           "status_accuracy": 1.0,
           "unit_clauses_added": 11,
           "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.3333333333333333
+          "propagation_solved_fraction": 0.3333333333333333,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.008540372670807454,
+          "conflicting_unit_variables": 0
         }
       }
     },
@@ -412,7 +463,10 @@
           "status_accuracy": 1.0,
           "unit_clauses_added": 46,
           "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.8333333333333334
+          "propagation_solved_fraction": 0.8333333333333334,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.03571428571428571,
+          "conflicting_unit_variables": 0
         },
         "orbitopal_only": {
           "type": "proposed",
@@ -422,7 +476,10 @@
           "status_accuracy": 1.0,
           "unit_clauses_added": 34,
           "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.5
+          "propagation_solved_fraction": 0.5,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.026397515527950312,
+          "conflicting_unit_variables": 0
         },
         "clausal_only": {
           "type": "proposed",
@@ -432,7 +489,10 @@
           "status_accuracy": 1.0,
           "unit_clauses_added": 4,
           "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.0
+          "propagation_solved_fraction": 0.0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.003105590062111801,
+          "conflicting_unit_variables": 0
         },
         "negation_only": {
           "type": "proposed",
@@ -442,7 +502,10 @@
           "status_accuracy": 1.0,
           "unit_clauses_added": 11,
           "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.3333333333333333
+          "propagation_solved_fraction": 0.3333333333333333,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.008540372670807454,
+          "conflicting_unit_variables": 0
         },
         "lex_leader": {
           "type": "baseline",
@@ -452,7 +515,10 @@
           "status_accuracy": 1.0,
           "unit_clauses_added": 0,
           "nonunit_clauses_added": 198,
-          "propagation_solved_fraction": 0.0
+          "propagation_solved_fraction": 0.0,
+          "unit_clause_fraction": 0.0,
+          "clause_overhead_ratio": 0.15372670807453417,
+          "conflicting_unit_variables": 0
         }
       }
     }

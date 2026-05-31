@@ -13,6 +13,7 @@
 - Continuation audit on 2026-05-31 confirmed the implementation is a real compact implementation of orbitopal, clausal, and negation unit fixing; evaluation remains independent from `method/` and reads only produced artifacts.
 - CPU job `7908a182-10f` verified the latest committed workspace in the compute container with `scripts/reproduce.sh`; it exited 0 and `validate.py --compare` reported all checks passed.
 - The default evaluator now fails fast if a candidate method is missing a transformed CNF or report, preventing accidental scoring of original benchmark formulas. A fresh local `bash scripts/reproduce.sh` run passed after this hardening.
+- Structural scoring now aggregates added-unit, added-nonunit, and original-clause totals across each experiment before computing `unit_clause_fraction` and `clause_overhead_ratio`. This prevents no-op instances from diluting the unit-only constraint.
 
 ## Results
 
@@ -29,6 +30,8 @@
 - The latest container run produced the same four scored experiment groups: `synthetic_php`, `negation_symmetric_cnf`, `rule_ablation`, and `unit_only_constraint`.
 - The latest local end-to-end verification after evaluator hardening was `bash scripts/reproduce.sh`; it regenerated baseline/method artifacts and `validate.py --compare` reported all checks passed.
 - Final verification updated `scores.json` to include `unit_clause_fraction`, `clause_overhead_ratio`, and `conflicting_unit_variables`, matching the nonzero structural metrics in `reference.json`.
+- After the aggregation fix, lex-leader scores `unit_clause_fraction = 0.0` on `synthetic_php`, `rule_ablation`, and `unit_only_constraint` because every added lex-leader clause in those experiments is non-unit. All unit-fixing variants retain `unit_clause_fraction = 1.0`.
+- The latest local verification command was `bash scripts/reproduce.sh && bash scripts/evaluate_train.sh && bash scripts/evaluate_test.sh && python validate.py --compare`; it passed.
 
 ## Remaining
 

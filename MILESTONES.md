@@ -32,5 +32,10 @@
 - Tightened method-agnostic documentation and made default `scores.json` include all structural metrics with nonzero coefficients in `reference.json`.
 - Re-ran `bash scripts/reproduce.sh` and `python validate.py --compare`; both passed.
 
+### [2026-05-31 15:50] - secondary_claims
+- Corrected evaluator aggregation for structural constraints so `unit_clause_fraction` and `clause_overhead_ratio` are computed from experiment-wide added/base clause totals rather than averaging per-instance ratios.
+- Regenerated `scores.json`, `scores_train.json`, and `scores_test.json`; lex-leader now scores as 0.0 unit-clause fraction on experiments where it adds only non-unit clauses.
+- Re-ran `bash scripts/reproduce.sh`, train/test evaluators, and `python validate.py --compare`; all passed locally before submitting another CPU verification job.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.
