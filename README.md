@@ -1,26 +1,132 @@
+# Overview
+
+- **Paper ID:** 2601.16855
+- **Title:** Orbitopal Fixing in SAT
+- **Domain:** SAT solving / automated reasoning
+- **TL;DR:** The paper adapts orbitopal and related fixing rules to SAT so symmetry breaking can be done by adding only unit clauses.
+
+## Short Summary
+
+SAT solvers often revisit symmetric regions of the search space. This paper proposes three static symmetry-breaking rules that exploit formula symmetries and cardinality facts while adding only unit clauses. Implemented in satsuma, the rules improve CaDiCaL performance on SAT Competition and synthetic symmetry-rich suites with low preprocessing overhead and proof-checkable certificates.
+
+## Key Results
+
+- On the synthetic suite, the all-unit configuration reduces average runtime from 3138.6 seconds for base CaDiCaL to 1250.0 seconds.
+- On SAT Competition 2025 benchmarks, all-units reduces average runtime from 1882.9 seconds to 1694.3 seconds.
+- The method adds no non-unit symmetry-breaking clauses and reports low average proof-checking times.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+SAT solvers can waste large parts of their search on assignments that are equivalent under formula symmetries. The research question is how to reduce that redundant search before solving while preserving satisfiability and keeping the transformed formula friendly to modern proof-producing SAT workflows.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Better symmetry handling can turn hard combinatorial formulas into easy ones, but a practical transformation must not damage solver heuristics or proof checking. A reusable benchmark should measure both the search reduction and whether the transformed formulas keep the promised lightweight structure.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system transforms symmetry-rich CNF formulas into equisatisfiable CNF formulas that require fewer solver decisions, preserve the SAT/UNSAT answer, and avoid adding large structured clauses that could slow downstream solving or proof checking.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+The paper introduces static SAT symmetry-breaking rules that add only unit clauses. The rules combine formula symmetries with cardinality-style facts and can be justified by substitution redundancy proofs.
+
+## Approach
+
+The first rule is orbitopal fixing: when literals can be arranged in a row-symmetric matrix and each column is a unique literal clause, the method fixes the bottom-left literal true and fixes the upper-triangular region false. The second rule is clausal fixing: if all literals of a clause lie in the same orbit of the current symmetry group, one representative literal can be fixed true. The third rule is negation fixing: if a literal and its negation are in the same orbit, one polarity can be fixed. Repeated applications update usable symmetries through pointwise stabilizers rather than recomputing the full automorphism group.
+
+## Main Claims
+
+The primary claim is that these unit-only fixing rules substantially improve SAT solving on symmetry-rich benchmarks while preserving satisfiability. Secondary claims are that preprocessing overhead is negligible, satisfiable-instance regressions are smaller than lex-leader symmetry breaking, and the proof certificates are succinct and efficient to check.
+
+---
+
+# Evaluation
+
+## Metrics
+
+The gym uses a deterministic DPLL solver with unit propagation and reports machine-independent search effort rather than wall-clock time. The primary benefit metric is `decision_reduction_ratio`, the fractional reduction in decisions relative to the unmodified CNF. The main correctness metric is `status_accuracy`, the fraction of instances where the transformed formula has the expected SAT/UNSAT status. Constraint metrics are `nonunit_clauses_added` (lower is better, and should be zero for unit-only approaches) and `unit_clauses_added`.
+
+## Baselines and Targets
+
+The paper reports Table 1 averages on large benchmark suites. For the synthetic suite, base CaDiCaL averages 3138.6 seconds, the all-unit setting averages 1250.0 seconds, and lex-leader averages 1486.6 seconds. This reproduction uses compact generated CNF instances and records reference targets on that scaled benchmark using solver decisions so results are hardware-independent.
+
+## Evaluation Protocol
+
+Run `bash scripts/reproduce.sh` to generate benchmark CNFs, transform them, and write `scoring/scores.json`. Evaluation is also available as `bash scripts/evaluate.sh <method_names>`, where method outputs are expected under `tmp/runs/<method>/<instance>.cnf` with a sibling JSON report. The evaluator does not import from `method/`; it only reads CNF outputs and reports.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 15m | **GPU**: 0.0h
+
+<details>
+<summary>Progress Log</summary>
+
+<!-- Write your progress here -->
+
+</details>
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 9m | **GPU**: 0.0h
+- **Jobs**: 1 total (1 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-31 00:00] - none
+- Started the reproduction from a mostly empty scaffold.
+- Read the paper text and identified the three unit-fixing rules, evaluation suites, and Table 1 reference numbers.
+
+### [2026-05-31 00:00] - method_runs
+- Implemented orbitopal fixing, clausal fixing, and negation fixing over generated SAT benchmarks with explicit symmetry metadata.
+- Added a deterministic DPLL evaluator that reads transformed CNF outputs and reports search reductions plus the unit-only constraint.
+- Ran `bash scripts/reproduce.sh` locally; it produced `scoring/scores.json` and `python validate.py --compare` passed.
+
+### [2026-05-31 00:00] - core_claim
+- Reproduced the central claim on compact pigeonhole formulas: the all-units method preserves UNSAT, adds no non-unit clauses, and reduces deterministic DPLL decisions to zero through unit propagation.
+- Included the unit-only structural constraint in `unit_only_constraint`, with `nonunit_clauses_added = 0`.
+
+### [2026-05-31 00:00] - core_claim_plus
+- Added a larger pigeonhole instance and a complement-symmetric CNF family exercising negation fixing.
+- Re-ran `bash scripts/reproduce.sh`; all three scored experiments passed validation and `all_units` improved search on both synthetic settings.
+
+### [2026-05-31 14:49] - core_claim_plus
+- CPU container job `b613fdc4-972` completed with exit code 0.
+- The job ran `scripts/run.sh`, reproduced all scores, and `python validate.py --compare` reported all checks passed.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim_plus`.

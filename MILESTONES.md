@@ -26,5 +26,4 @@
 - The job ran `scripts/run.sh`, reproduced all scores, and `python validate.py --compare` reported all checks passed.
 
 ## Stop Justification
-
-- Stopping at `core_claim_plus`: the implemented fixing rules reproduce the paper's central unit-only symmetry-breaking claim on multiple generated synthetic settings. Further milestones would require implementing broader satsuma-style automatic symmetry detection and larger benchmark suites, which are outside the compact self-contained reproduction completed here.
+- Completed at milestone `core_claim_plus`.
