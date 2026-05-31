@@ -13,5 +13,10 @@
 - Replaced the previous unit-only lex baseline with non-unit row lex-leader constraints so the unit-only constraint is measured.
 - Regenerated scores: all-units reduces aggregate DPLL decisions from 2747 to 0 with zero non-unit clauses; lex-leader reduces decisions to 1137 while adding 198 non-unit clauses.
 
+### [2026-05-31 15:01] - core_claim_plus
+- Audited `method/`, `eval/`, `baseline/`, scripts, briefing, and scoring deliverables.
+- Confirmed the method code implements the paper's three unit-fixing rules rather than a surrogate, and `eval/` scores generated artifacts without importing `method/`.
+- Standalone evaluation and `python validate.py --compare` pass locally for all scored experiments; a fresh CPU container job is being submitted for the latest committed state.
+
 ## Stop Justification
 - Not stopped. Next action is a CPU job submission to verify the corrected reproduction inside the compute container.

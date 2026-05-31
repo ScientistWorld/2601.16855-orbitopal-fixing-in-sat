@@ -10,6 +10,7 @@
 - `scripts/reproduce.sh` runs the baseline, method, and evaluator end to end.
 - `python validate.py --compare` passes locally and in CPU container job `b613fdc4-972`.
 - A fresh local end-to-end run on 2026-05-31 also passed `bash scripts/reproduce.sh` followed by `python validate.py --compare`.
+- Continuation audit on 2026-05-31 confirmed the implementation is a real compact implementation of orbitopal, clausal, and negation unit fixing; evaluation remains independent from `method/` and reads only produced artifacts.
 
 ## Results
 
@@ -22,11 +23,13 @@
 - The paper's Table 1 synthetic-suite reference reports base CaDiCaL average runtime 3138.6 seconds, all-units 1250.0 seconds, and lex-leader 1486.6 seconds. This reproduction uses decision counts rather than wall-clock runtime for hardware-independent scoring.
 - `scoring/reference.json` uses the scaled benchmark decision-count targets for primary metric consistency; the original paper wall-clock values are documented here and in the briefing.
 - Audit note: the reference file is used as a scaled benchmark reference for automated validation, while the paper's original Table 1 wall-clock values are recorded in documentation because wall-clock speed is not a stable gym score.
+- The latest local standalone scoring command was `bash scripts/evaluate.sh all_units,orbitopal_only,clausal_only,negation_only,lex_leader && python validate.py --compare`; it passed and produced the scored experiments summarized in `scoring/scores.json`.
 
 ## Remaining
 
 - Higher milestones would require implementing more of satsuma's automatic symmetry detection or adding more synthetic families from the paper such as graph coloring, Tseitin, clique coloring, or Ramsey formulas.
 - Formal SR proof files and proof-checker integration remain future work; the current gym verifies the unit-only output constraint and SAT/UNSAT preservation.
+- CPU scheduler verification is pending for the latest committed state; prior CPU job `b613fdc4-972` validated an earlier version of the workspace.
 
 ## Issues
 
