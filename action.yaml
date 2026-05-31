@@ -1,5 +1,5 @@
 # The system reads this file after the turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Re-run split train/test evaluators after removing fake saturated sat_status_accuracy metric."
+notes: "Complementary generated-CNF split; 200 train metrics and 200 test metrics over 4 experiments x 5 methods. Train/test method sets match and no nulls. All-units reaches zero decisions on primary tasks, but held-out clause-overhead and ablation metrics remain non-identical anti-shortcut signal."
