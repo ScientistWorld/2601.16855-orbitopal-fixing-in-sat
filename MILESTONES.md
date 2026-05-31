@@ -24,4 +24,4 @@
 - Restored `secondary_claims` because the compact reproduction now verifies secondary ablation and constraint claims in addition to the core decision-reduction claim.
 
 ## Stop Justification
-- Stopping at `secondary_claims`. The remaining reported results require larger benchmark suites, automatic symmetry detection, and formal SR proof certificate generation/checking, which are documented as future work rather than implemented in this compact gym.
+- Completed at milestone `secondary_claims`.
