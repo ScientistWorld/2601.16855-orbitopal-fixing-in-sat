@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "CPU smoke job for the expanded reproduction: generated PHP plus complement-symmetric CNF settings, followed by validation."
+notes: "Container job b613fdc4-972 completed successfully. Reproduction reaches core_claim_plus on PHP and complement-symmetric CNF settings with unit-only constraints validated."

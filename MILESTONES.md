@@ -21,4 +21,10 @@
 - Added a larger pigeonhole instance and a complement-symmetric CNF family exercising negation fixing.
 - Re-ran `bash scripts/reproduce.sh`; all three scored experiments passed validation and `all_units` improved search on both synthetic settings.
 
+### [2026-05-31 14:49] - core_claim_plus
+- CPU container job `b613fdc4-972` completed with exit code 0.
+- The job ran `scripts/run.sh`, reproduced all scores, and `python validate.py --compare` reported all checks passed.
+
 ## Stop Justification
+
+- Stopping at `core_claim_plus`: the implemented fixing rules reproduce the paper's central unit-only symmetry-breaking claim on multiple generated synthetic settings. Further milestones would require implementing broader satsuma-style automatic symmetry detection and larger benchmark suites, which are outside the compact self-contained reproduction completed here.
