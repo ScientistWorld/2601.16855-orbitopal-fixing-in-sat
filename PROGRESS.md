@@ -7,6 +7,7 @@
 - The benchmark now includes a complement-symmetric UNSAT family to exercise the negation-fixing rule separately from pigeonhole orbitopal fixing.
 - `scripts/reproduce.sh` runs the baseline, method, and evaluator end to end.
 - `python validate.py --compare` passes locally and in CPU container job `b613fdc4-972`.
+- A fresh local end-to-end run on 2026-05-31 also passed `bash scripts/reproduce.sh` followed by `python validate.py --compare`.
 
 ## Results
 
@@ -19,6 +20,7 @@
 ## Remaining
 
 - Higher milestones would require implementing more of satsuma's automatic symmetry detection or adding more synthetic families from the paper such as graph coloring, Tseitin, clique coloring, or Ramsey formulas.
+- Formal SR proof files and proof-checker integration remain future work; the current gym verifies the unit-only output constraint and SAT/UNSAT preservation.
 
 ## Issues
 
