@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -18,5 +18,10 @@
 - Confirmed the method code implements the paper's three unit-fixing rules rather than a surrogate, and `eval/` scores generated artifacts without importing `method/`.
 - Standalone evaluation and `python validate.py --compare` pass locally for all scored experiments; a fresh CPU container job is being submitted for the latest committed state.
 
+### [2026-05-31 15:04] - secondary_claims
+- CPU job `7908a182-10f` completed `scripts/reproduce.sh` successfully in the compute container.
+- Verified four scored experiment groups: synthetic PHP core claim, negation-symmetric formulas, rule ablations, and the unit-only/non-unit-constraint comparison against lex-leader constraints.
+- Restored `secondary_claims` because the compact reproduction now verifies secondary ablation and constraint claims in addition to the core decision-reduction claim.
+
 ## Stop Justification
-- Not stopped. Next action is a CPU job submission to verify the corrected reproduction inside the compute container.
+- Stopping at `secondary_claims`. The remaining reported results require larger benchmark suites, automatic symmetry detection, and formal SR proof certificate generation/checking, which are documented as future work rather than implemented in this compact gym.
