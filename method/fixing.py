@@ -77,21 +77,43 @@ def orbit_partition(nvars: int, generators: list[dict[str, int]], signed: bool =
 
 
 def clausal_units(nvars: int, clauses: list[tuple[int, ...]], generators: list[dict[str, int]]) -> list[int]:
-    orbit = orbit_partition(nvars, generators, signed=True)
-    units = []
-    for clause in clauses:
-        reps = {orbit.get(lit, lit) for lit in clause}
-        if len(reps) == 1:
-            units.append(clause[0])
+    units: list[int] = []
+    active_generators = list(generators)
+    unchecked = list(range(len(clauses)))
+
+    while unchecked:
+        orbit = orbit_partition(nvars, active_generators, signed=True)
+        next_unchecked: list[int] = []
+        fixed_this_round = False
+        for pos, idx in enumerate(unchecked):
+            clause = clauses[idx]
+            reps = {orbit.get(lit, lit) for lit in clause}
+            if len(reps) == 1:
+                lit = clause[0]
+                if lit not in units and -lit not in units:
+                    units.append(lit)
+                    active_generators = stabilize_by_units(active_generators, [lit])
+                    fixed_this_round = True
+                    next_unchecked.extend(unchecked[pos + 1 :])
+                    break
+            else:
+                # Orbits only refine under pointwise stabilizers, so a failed
+                # clause cannot become applicable later.
+                continue
+        if not fixed_this_round:
+            break
+        unchecked = next_unchecked
     return units
 
 
 def negation_units(nvars: int, generators: list[dict[str, int]]) -> list[int]:
-    orbit = orbit_partition(nvars, generators, signed=True)
-    units = []
+    units: list[int] = []
+    active_generators = list(generators)
     for var in range(1, nvars + 1):
+        orbit = orbit_partition(nvars, active_generators, signed=True)
         if orbit.get(var) == orbit.get(-var):
             units.append(var)
+            active_generators = stabilize_by_units(active_generators, [var])
     return units
 
 

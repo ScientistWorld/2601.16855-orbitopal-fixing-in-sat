@@ -7,22 +7,44 @@ from pathlib import Path
 from eval.sat_utils import read_dimacs, simplify_formula, write_dimacs
 
 
-def add_php_lex_units(metadata: dict) -> list[int]:
-    # A compact lex-leader-style representative for the PHP matrices: force
-    # pigeon j into hole j while available. This is a baseline symmetry breaker
-    # that is intentionally not unit-only in general SAT, but here its fixed
-    # consequences can be represented as units for comparison.
-    units: list[int] = []
+def add_row_lex_leader_clauses(nvars: int, metadata: dict) -> tuple[int, list[tuple[int, ...]]]:
+    clauses: list[tuple[int, ...]] = []
+    next_var = nvars + 1
+
     for item in metadata.get("row_symmetric_matrices", []):
         matrix = item["matrix"]
         nrows = len(matrix)
         ncols = len(matrix[0]) if matrix else 0
-        for j in range(min(nrows, ncols)):
-            units.append(matrix[j][j])
-            for i in range(nrows):
-                if i != j:
-                    units.append(-matrix[i][j])
-    return units
+        for row in range(nrows - 1):
+            upper = matrix[row]
+            lower = matrix[row + 1]
+            clauses.append((-upper[0], lower[0]))
+            prefix_equal = None
+            for col in range(1, ncols):
+                if col == 1:
+                    prefix_equal = next_var
+                    next_var += 1
+                    prev_prefix_terms = (upper[0], lower[0])
+                else:
+                    assert prefix_equal is not None
+                    current = next_var
+                    next_var += 1
+                    prev_prefix_terms = (prefix_equal, upper[col - 1], lower[col - 1])
+                    prefix_equal = current
+
+                # If the previous prefix is equal, continue the equality chain
+                # when this column also matches. The chain activates the
+                # corresponding lex-leader clause below.
+                if col == 1:
+                    clauses.append((-upper[0], -lower[0], prefix_equal))
+                    clauses.append((upper[0], lower[0], prefix_equal))
+                else:
+                    old_prefix, prev_upper, prev_lower = prev_prefix_terms
+                    clauses.append((-old_prefix, -prev_upper, -prev_lower, prefix_equal))
+                    clauses.append((-old_prefix, prev_upper, prev_lower, prefix_equal))
+
+                clauses.append((-prefix_equal, -upper[col], lower[col]))
+    return next_var - 1, clauses
 
 
 def main() -> None:
@@ -35,17 +57,14 @@ def main() -> None:
     nvars, clauses = read_dimacs(args.cnf)
     clauses = simplify_formula(clauses)
     metadata = json.loads(Path(args.metadata).read_text())
-    units = []
-    for lit in add_php_lex_units(metadata):
-        if lit not in units and -lit not in units:
-            units.append(lit)
-    write_dimacs(args.out_cnf, nvars, clauses + [(lit,) for lit in units])
+    out_nvars, lex_clauses = add_row_lex_leader_clauses(nvars, metadata)
+    write_dimacs(args.out_cnf, out_nvars, clauses + lex_clauses)
     Path(args.report).write_text(json.dumps({
         "input": args.cnf,
         "output": args.out_cnf,
-        "unit_clauses_added": len(units),
-        "nonunit_clauses_added": 0,
-        "units": units,
+        "unit_clauses_added": 0,
+        "nonunit_clauses_added": len(lex_clauses),
+        "units": [],
     }, indent=2) + "\n")
 
 
