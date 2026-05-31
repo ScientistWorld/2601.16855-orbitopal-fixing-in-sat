@@ -126,7 +126,7 @@ Run `bash scripts/reproduce.sh` to generate benchmark CNFs, transform them, and 
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `core_claim`.
