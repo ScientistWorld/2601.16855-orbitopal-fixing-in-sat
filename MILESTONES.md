@@ -23,5 +23,9 @@
 - Verified four scored experiment groups: synthetic PHP core claim, negation-symmetric formulas, rule ablations, and the unit-only/non-unit-constraint comparison against lex-leader constraints.
 - Restored `secondary_claims` because the compact reproduction now verifies secondary ablation and constraint claims in addition to the core decision-reduction claim.
 
+### [2026-05-31 15:30] - secondary_claims
+- Hardened `scripts/evaluate.sh`'s default evaluator so missing transformed CNFs or reports fail instead of falling back to the original benchmark.
+- Re-ran `bash scripts/reproduce.sh`; the baseline, method, and validation pipeline still pass end to end.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.

@@ -16,9 +16,9 @@ EXPERIMENTS = {
 
 
 def load_report(path: Path) -> dict:
-    if path.exists():
-        return json.loads(path.read_text())
-    return {"unit_clauses_added": 0, "nonunit_clauses_added": 0}
+    if not path.exists():
+        raise FileNotFoundError(f"Missing method report: {path}")
+    return json.loads(path.read_text())
 
 
 def score_method(method: str, run_dir: Path, manifest: dict, instances: list[str]) -> dict:
@@ -32,8 +32,10 @@ def score_method(method: str, run_dir: Path, manifest: dict, instances: list[str
         base_n, base_clauses = read_dimacs(manifest[name]["cnf"])
         base = dpll_solve(base_clauses, base_n, decision_limit=500_000)
         out_cnf = run_dir / method / f"{name}.cnf"
+        if not out_cnf.exists():
+            raise FileNotFoundError(f"Missing method output for {method}: {out_cnf}")
         report = load_report(run_dir / method / f"{name}.json")
-        nvars, clauses = read_dimacs(out_cnf if out_cnf.exists() else manifest[name]["cnf"])
+        nvars, clauses = read_dimacs(out_cnf)
         solved = dpll_solve(clauses, nvars, decision_limit=500_000)
         base_decisions.append(base.decisions)
         method_decisions.append(solved.decisions)

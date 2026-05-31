@@ -12,6 +12,7 @@
 - A fresh local end-to-end run on 2026-05-31 also passed `bash scripts/reproduce.sh` followed by `python validate.py --compare`.
 - Continuation audit on 2026-05-31 confirmed the implementation is a real compact implementation of orbitopal, clausal, and negation unit fixing; evaluation remains independent from `method/` and reads only produced artifacts.
 - CPU job `7908a182-10f` verified the latest committed workspace in the compute container with `scripts/reproduce.sh`; it exited 0 and `validate.py --compare` reported all checks passed.
+- The default evaluator now fails fast if a candidate method is missing a transformed CNF or report, preventing accidental scoring of original benchmark formulas. A fresh local `bash scripts/reproduce.sh` run passed after this hardening.
 
 ## Results
 
@@ -26,6 +27,7 @@
 - Audit note: the reference file is used as a scaled benchmark reference for automated validation, while the paper's original Table 1 wall-clock values are recorded in documentation because wall-clock speed is not a stable gym score.
 - The latest local standalone scoring command was `bash scripts/evaluate.sh all_units,orbitopal_only,clausal_only,negation_only,lex_leader && python validate.py --compare`; it passed and produced the scored experiments summarized in `scoring/scores.json`.
 - The latest container run produced the same four scored experiment groups: `synthetic_php`, `negation_symmetric_cnf`, `rule_ablation`, and `unit_only_constraint`.
+- The latest local end-to-end verification after evaluator hardening was `bash scripts/reproduce.sh`; it regenerated baseline/method artifacts and `validate.py --compare` reported all checks passed.
 
 ## Remaining
 

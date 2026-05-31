@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Audited fresh-clone artifact paths; no external downloads are required, and entrypoint scripts now resolve the repo root relative to their own location."
+notes: "Completed compact secondary-claims reproduction; hardened evaluator against missing output fallbacks and re-ran scripts/reproduce.sh successfully."
