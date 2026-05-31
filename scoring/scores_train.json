@@ -1,0 +1,281 @@
+{
+  "slice": "train",
+  "experiments": {
+    "synthetic_php": {
+      "results": {
+        "all_units": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 284,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 18,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.145679012345679,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 1.0
+        },
+        "clausal_only": {
+          "search_decisions": 56,
+          "baseline_search_decisions": 284,
+          "decision_reduction_ratio": 0.8028169014084507,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 2,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.017283950617283952,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "lex_leader": {
+          "search_decisions": 36,
+          "baseline_search_decisions": 284,
+          "decision_reduction_ratio": 0.8732394366197183,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 103,
+          "unit_clause_fraction": 0.0,
+          "clause_overhead_ratio": 0.828395061728395,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "negation_only": {
+          "search_decisions": 284,
+          "baseline_search_decisions": 284,
+          "decision_reduction_ratio": 0.0,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "orbitopal_only": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 284,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 18,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.145679012345679,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 1.0
+        }
+      }
+    },
+    "negation_symmetric_cnf": {
+      "results": {
+        "all_units": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 2,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 1,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.25,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 1.0
+        },
+        "clausal_only": {
+          "search_decisions": 2,
+          "baseline_search_decisions": 2,
+          "decision_reduction_ratio": 0.0,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "lex_leader": {
+          "search_decisions": 2,
+          "baseline_search_decisions": 2,
+          "decision_reduction_ratio": 0.0,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "negation_only": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 2,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 1,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.25,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 1.0
+        },
+        "orbitopal_only": {
+          "search_decisions": 2,
+          "baseline_search_decisions": 2,
+          "decision_reduction_ratio": 0.0,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        }
+      }
+    },
+    "rule_ablation": {
+      "results": {
+        "all_units": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 49,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 9,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.4685185185185185,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.6666666666666666
+        },
+        "clausal_only": {
+          "search_decisions": 12,
+          "baseline_search_decisions": 49,
+          "decision_reduction_ratio": 0.7551020408163265,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 2,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.34074074074074073,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "lex_leader": {
+          "search_decisions": 15,
+          "baseline_search_decisions": 49,
+          "decision_reduction_ratio": 0.6938775510204082,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 39,
+          "unit_clause_fraction": 0.6666666666666666,
+          "clause_overhead_ratio": 0.2888888888888889,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "negation_only": {
+          "search_decisions": 47,
+          "baseline_search_decisions": 49,
+          "decision_reduction_ratio": 0.04081632653061224,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 1,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.08333333333333333,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.3333333333333333
+        },
+        "orbitopal_only": {
+          "search_decisions": 3,
+          "baseline_search_decisions": 49,
+          "decision_reduction_ratio": 0.9387755102040817,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 7,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.05185185185185185,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.3333333333333333
+        }
+      }
+    },
+    "unit_only_constraint": {
+      "results": {
+        "all_units": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 49,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 9,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.4685185185185185,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.6666666666666666
+        },
+        "clausal_only": {
+          "search_decisions": 12,
+          "baseline_search_decisions": 49,
+          "decision_reduction_ratio": 0.7551020408163265,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 2,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.34074074074074073,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "lex_leader": {
+          "search_decisions": 15,
+          "baseline_search_decisions": 49,
+          "decision_reduction_ratio": 0.6938775510204082,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 39,
+          "unit_clause_fraction": 0.6666666666666666,
+          "clause_overhead_ratio": 0.2888888888888889,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "negation_only": {
+          "search_decisions": 47,
+          "baseline_search_decisions": 49,
+          "decision_reduction_ratio": 0.04081632653061224,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 1,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.08333333333333333,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.3333333333333333
+        },
+        "orbitopal_only": {
+          "search_decisions": 3,
+          "baseline_search_decisions": 49,
+          "decision_reduction_ratio": 0.9387755102040817,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 7,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.05185185185185185,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.3333333333333333
+        }
+      }
+    }
+  }
+}

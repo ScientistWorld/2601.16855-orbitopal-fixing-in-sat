@@ -1,0 +1,281 @@
+{
+  "slice": "test",
+  "experiments": {
+    "synthetic_php": {
+      "results": {
+        "all_units": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 1438,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 16,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.12030075187969924,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 1.0
+        },
+        "clausal_only": {
+          "search_decisions": 238,
+          "baseline_search_decisions": 1438,
+          "decision_reduction_ratio": 0.8344923504867872,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 1,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.007518796992481203,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "lex_leader": {
+          "search_decisions": 76,
+          "baseline_search_decisions": 1438,
+          "decision_reduction_ratio": 0.9471488178025035,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 95,
+          "unit_clause_fraction": 0.0,
+          "clause_overhead_ratio": 0.7142857142857143,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "negation_only": {
+          "search_decisions": 1438,
+          "baseline_search_decisions": 1438,
+          "decision_reduction_ratio": 0.0,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "orbitopal_only": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 1438,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 16,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.12030075187969924,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 1.0
+        }
+      }
+    },
+    "negation_symmetric_cnf": {
+      "results": {
+        "all_units": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 1022,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 10,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.009765625,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 1.0
+        },
+        "clausal_only": {
+          "search_decisions": 1022,
+          "baseline_search_decisions": 1022,
+          "decision_reduction_ratio": 0.0,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "lex_leader": {
+          "search_decisions": 1022,
+          "baseline_search_decisions": 1022,
+          "decision_reduction_ratio": 0.0,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "negation_only": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 1022,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 10,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.009765625,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 1.0
+        },
+        "orbitopal_only": {
+          "search_decisions": 1022,
+          "baseline_search_decisions": 1022,
+          "decision_reduction_ratio": 0.0,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        }
+      }
+    },
+    "rule_ablation": {
+      "results": {
+        "all_units": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 2698,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 37,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0886229486718339,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 1.0
+        },
+        "clausal_only": {
+          "search_decisions": 1306,
+          "baseline_search_decisions": 2698,
+          "decision_reduction_ratio": 0.5159377316530763,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 2,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.00662149200160896,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "lex_leader": {
+          "search_decisions": 1122,
+          "baseline_search_decisions": 2698,
+          "decision_reduction_ratio": 0.5841363973313566,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 159,
+          "unit_clause_fraction": 0.3333333333333333,
+          "clause_overhead_ratio": 0.501469723691946,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "negation_only": {
+          "search_decisions": 1676,
+          "baseline_search_decisions": 2698,
+          "decision_reduction_ratio": 0.3787991104521868,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 10,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0032552083333333335,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.3333333333333333
+        },
+        "orbitopal_only": {
+          "search_decisions": 1022,
+          "baseline_search_decisions": 2698,
+          "decision_reduction_ratio": 0.6212008895478132,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 27,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.08536774033850057,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.6666666666666666
+        }
+      }
+    },
+    "unit_only_constraint": {
+      "results": {
+        "all_units": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 2698,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 37,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0886229486718339,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 1.0
+        },
+        "clausal_only": {
+          "search_decisions": 1306,
+          "baseline_search_decisions": 2698,
+          "decision_reduction_ratio": 0.5159377316530763,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 2,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.00662149200160896,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "lex_leader": {
+          "search_decisions": 1122,
+          "baseline_search_decisions": 2698,
+          "decision_reduction_ratio": 0.5841363973313566,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 159,
+          "unit_clause_fraction": 0.3333333333333333,
+          "clause_overhead_ratio": 0.501469723691946,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "negation_only": {
+          "search_decisions": 1676,
+          "baseline_search_decisions": 2698,
+          "decision_reduction_ratio": 0.3787991104521868,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 10,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0032552083333333335,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.3333333333333333
+        },
+        "orbitopal_only": {
+          "search_decisions": 1022,
+          "baseline_search_decisions": 2698,
+          "decision_reduction_ratio": 0.6212008895478132,
+          "status_accuracy": 1.0,
+          "sat_status_accuracy": 1.0,
+          "unit_clauses_added": 27,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.08536774033850057,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.6666666666666666
+        }
+      }
+    }
+  }
+}
