@@ -122,7 +122,7 @@
     "negation_symmetric_cnf": {
       "description": "Scaled complement-symmetric formulas scored with deterministic DPLL decisions; paper Table 1 motivates this target by reporting that negation fixing improves synthetic-suite runtime.",
       "weight": 0.2,
-      "primary_metric": "decision_reduction_ratio",
+      "primary_metric": "search_decisions",
       "metrics": {
         "decision_reduction_ratio": {
           "higher_is_better": true,
