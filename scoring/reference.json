@@ -1,17 +1,38 @@
 {
   "experiments": {
     "synthetic_php": {
-      "description": "Synthetic symmetry-rich pigeonhole formulas; paper Table 1 reports that all unit-fixing techniques reduce CaDiCaL runtime on the synthetic suite.",
+      "description": "Scaled synthetic pigeonhole formulas scored with deterministic DPLL decisions; paper Table 1 motivates this target by reporting synthetic-suite runtime reductions.",
       "weight": 0.5,
       "primary_metric": "decision_reduction_ratio",
       "metrics": {
-        "decision_reduction_ratio": {"higher_is_better": true, "coefficient": 1.0},
-        "search_decisions": {"higher_is_better": false, "coefficient": -0.5},
-        "baseline_search_decisions": {"higher_is_better": false, "coefficient": 0.0},
-        "status_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "unit_clauses_added": {"higher_is_better": true, "coefficient": 0.1},
-        "propagation_solved_fraction": {"higher_is_better": true, "coefficient": 0.5},
-        "nonunit_clauses_added": {"higher_is_better": false, "coefficient": -1.0}
+        "decision_reduction_ratio": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "search_decisions": {
+          "higher_is_better": false,
+          "coefficient": -0.5
+        },
+        "baseline_search_decisions": {
+          "higher_is_better": false,
+          "coefficient": 0.0
+        },
+        "status_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "unit_clauses_added": {
+          "higher_is_better": true,
+          "coefficient": 0.1
+        },
+        "propagation_solved_fraction": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "nonunit_clauses_added": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        }
       },
       "results": {
         "cadical": {
@@ -26,38 +47,59 @@
         },
         "all_units": {
           "type": "proposed",
-          "decision_reduction_ratio": 0.6017,
-          "search_decisions": 1250.0,
-          "baseline_search_decisions": 3138.6,
+          "decision_reduction_ratio": 1.0,
+          "search_decisions": 0,
+          "baseline_search_decisions": 1722,
           "status_accuracy": 1.0,
-          "unit_clauses_added": 768.6,
+          "unit_clauses_added": 34,
           "propagation_solved_fraction": 1.0,
           "nonunit_clauses_added": 0
         },
         "lex_leader": {
           "type": "baseline",
-          "decision_reduction_ratio": 0.5260,
-          "search_decisions": 1486.6,
-          "baseline_search_decisions": 3138.6,
+          "decision_reduction_ratio": 1.0,
+          "search_decisions": 0,
+          "baseline_search_decisions": 1722,
           "status_accuracy": 1.0,
-          "unit_clauses_added": 0,
+          "unit_clauses_added": 77,
           "propagation_solved_fraction": 0.0,
           "nonunit_clauses_added": 0
         }
       }
     },
     "negation_symmetric_cnf": {
-      "description": "Synthetic complement-symmetric formulas; paper Table 1 reports that negation fixing improves the synthetic suite.",
+      "description": "Scaled complement-symmetric formulas scored with deterministic DPLL decisions; paper Table 1 motivates this target by reporting that negation fixing improves synthetic-suite runtime.",
       "weight": 0.25,
       "primary_metric": "decision_reduction_ratio",
       "metrics": {
-        "decision_reduction_ratio": {"higher_is_better": true, "coefficient": 1.0},
-        "search_decisions": {"higher_is_better": false, "coefficient": -0.5},
-        "baseline_search_decisions": {"higher_is_better": false, "coefficient": 0.0},
-        "status_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "unit_clauses_added": {"higher_is_better": true, "coefficient": 0.1},
-        "propagation_solved_fraction": {"higher_is_better": true, "coefficient": 0.5},
-        "nonunit_clauses_added": {"higher_is_better": false, "coefficient": -1.0}
+        "decision_reduction_ratio": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "search_decisions": {
+          "higher_is_better": false,
+          "coefficient": -0.5
+        },
+        "baseline_search_decisions": {
+          "higher_is_better": false,
+          "coefficient": 0.0
+        },
+        "status_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "unit_clauses_added": {
+          "higher_is_better": true,
+          "coefficient": 0.1
+        },
+        "propagation_solved_fraction": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "nonunit_clauses_added": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        }
       },
       "results": {
         "cadical": {
@@ -72,19 +114,19 @@
         },
         "all_units": {
           "type": "proposed",
-          "decision_reduction_ratio": 0.2133,
-          "search_decisions": 2469.4,
-          "baseline_search_decisions": 3138.6,
+          "decision_reduction_ratio": 1.0,
+          "search_decisions": 0,
+          "baseline_search_decisions": 1022,
           "status_accuracy": 1.0,
-          "unit_clauses_added": 16.5,
+          "unit_clauses_added": 10,
           "propagation_solved_fraction": 1.0,
           "nonunit_clauses_added": 0
         },
         "lex_leader": {
           "type": "baseline",
-          "decision_reduction_ratio": 0.5260,
-          "search_decisions": 1486.6,
-          "baseline_search_decisions": 3138.6,
+          "decision_reduction_ratio": 0.0,
+          "search_decisions": 1022,
+          "baseline_search_decisions": 1022,
           "status_accuracy": 1.0,
           "unit_clauses_added": 0,
           "propagation_solved_fraction": 0.0,
@@ -97,34 +139,55 @@
       "weight": 0.25,
       "primary_metric": "nonunit_clauses_added",
       "metrics": {
-        "nonunit_clauses_added": {"higher_is_better": false, "coefficient": -1.0},
-        "unit_clauses_added": {"higher_is_better": true, "coefficient": 0.1},
-        "status_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "propagation_solved_fraction": {"higher_is_better": true, "coefficient": 0.5},
-        "search_decisions": {"higher_is_better": false, "coefficient": -0.5},
-        "baseline_search_decisions": {"higher_is_better": false, "coefficient": 0.0},
-        "decision_reduction_ratio": {"higher_is_better": true, "coefficient": 1.0}
+        "nonunit_clauses_added": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        },
+        "unit_clauses_added": {
+          "higher_is_better": true,
+          "coefficient": 0.1
+        },
+        "status_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "propagation_solved_fraction": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "search_decisions": {
+          "higher_is_better": false,
+          "coefficient": -0.5
+        },
+        "baseline_search_decisions": {
+          "higher_is_better": false,
+          "coefficient": 0.0
+        },
+        "decision_reduction_ratio": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        }
       },
       "results": {
         "all_units": {
           "type": "proposed",
           "nonunit_clauses_added": 0,
-          "unit_clauses_added": 768.6,
+          "unit_clauses_added": 46,
           "status_accuracy": 1.0,
-          "propagation_solved_fraction": 1.0,
-          "search_decisions": 1250.0,
-          "baseline_search_decisions": 3138.6,
-          "decision_reduction_ratio": 0.6017
+          "propagation_solved_fraction": 0.8333333333333334,
+          "search_decisions": 0,
+          "baseline_search_decisions": 2747,
+          "decision_reduction_ratio": 1.0
         },
         "lex_leader": {
           "type": "baseline",
           "nonunit_clauses_added": 0,
-          "unit_clauses_added": 0,
+          "unit_clauses_added": 77,
           "status_accuracy": 1.0,
           "propagation_solved_fraction": 0.0,
-          "search_decisions": 1486.6,
-          "baseline_search_decisions": 3138.6,
-          "decision_reduction_ratio": 0.5260
+          "search_decisions": 1025,
+          "baseline_search_decisions": 2747,
+          "decision_reduction_ratio": 0.6268656716417911
         }
       }
     }

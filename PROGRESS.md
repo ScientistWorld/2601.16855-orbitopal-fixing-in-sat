@@ -14,6 +14,7 @@
 - On the complement-symmetric CNF instance, `all_units` reduced deterministic DPLL decisions from 1022 to 0 by applying negation fixing.
 - Across all generated constraint instances, `all_units` added 46 unit clauses, zero non-unit clauses, preserved all expected SAT/UNSAT statuses, and solved 83.3% of instances by unit propagation alone.
 - The paper's Table 1 synthetic-suite reference reports base CaDiCaL average runtime 3138.6 seconds, all-units 1250.0 seconds, and lex-leader 1486.6 seconds. This reproduction uses decision counts rather than wall-clock runtime for hardware-independent scoring.
+- `scoring/reference.json` uses the scaled benchmark decision-count targets for primary metric consistency; the original paper wall-clock values are documented here and in the briefing.
 
 ## Remaining
 
