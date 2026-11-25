@@ -1,0 +1,143 @@
+{
+  "slice": "test",
+  "budget_conflicts": 25000,
+  "experiments": {
+    "unsat_row_symmetric": {
+      "results": {
+        "all_units": {
+          "mean_log10_speedup": 1.6716787030727303,
+          "solved_fraction": 0.9629629629629629,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 5010.37037037037,
+          "fixed_variable_fraction": 0.11518792235371136,
+          "proof_lemmas": 21.333333333333332
+        },
+        "clausal_only": {
+          "mean_log10_speedup": 0.33682343733507447,
+          "solved_fraction": 0.6296296296296297,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 22025.87037037037,
+          "fixed_variable_fraction": 0.025948018791571843,
+          "proof_lemmas": 15.055555555555555
+        },
+        "negation_only": {
+          "mean_log10_speedup": 0.0,
+          "solved_fraction": 0.5185185185185185,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 30041.98148148148,
+          "fixed_variable_fraction": 0.0,
+          "proof_lemmas": 0.0
+        },
+        "no_preprocessing": {
+          "mean_log10_speedup": 0.0,
+          "solved_fraction": 0.5185185185185185,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 30041.98148148148,
+          "fixed_variable_fraction": 0.0,
+          "proof_lemmas": 0.0
+        },
+        "orbitopal_only": {
+          "mean_log10_speedup": 1.6716787030727303,
+          "solved_fraction": 0.9629629629629629,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 5010.37037037037,
+          "fixed_variable_fraction": 0.11324449541028442,
+          "proof_lemmas": 20.77777777777778
+        }
+      }
+    },
+    "unsat_negation_symmetric": {
+      "results": {
+        "all_units": {
+          "mean_log10_speedup": 4.651991233542051,
+          "solved_fraction": 1.0,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 0.0,
+          "fixed_variable_fraction": 0.516495697258323,
+          "proof_lemmas": 32.0
+        },
+        "clausal_only": {
+          "mean_log10_speedup": 0.0,
+          "solved_fraction": 0.08333333333333333,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 46987.25,
+          "fixed_variable_fraction": 0.0,
+          "proof_lemmas": 0.0
+        },
+        "negation_only": {
+          "mean_log10_speedup": 4.651991233542051,
+          "solved_fraction": 1.0,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 0.0,
+          "fixed_variable_fraction": 0.516495697258323,
+          "proof_lemmas": 32.0
+        },
+        "no_preprocessing": {
+          "mean_log10_speedup": 0.0,
+          "solved_fraction": 0.08333333333333333,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 46987.25,
+          "fixed_variable_fraction": 0.0,
+          "proof_lemmas": 0.0
+        },
+        "orbitopal_only": {
+          "mean_log10_speedup": 0.0,
+          "solved_fraction": 0.08333333333333333,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 46987.25,
+          "fixed_variable_fraction": 0.0,
+          "proof_lemmas": 0.0
+        }
+      }
+    },
+    "satisfiable_symmetric": {
+      "results": {
+        "all_units": {
+          "mean_log10_speedup": -0.12291382945942796,
+          "solved_fraction": 1.0,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 954.7142857142857,
+          "fixed_variable_fraction": 0.023692828169562512,
+          "proof_lemmas": 9.285714285714286,
+          "regression_fraction": 0.07142857142857142
+        },
+        "clausal_only": {
+          "mean_log10_speedup": -0.1666584337588268,
+          "solved_fraction": 1.0,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 1211.8333333333333,
+          "fixed_variable_fraction": 0.00906340084256328,
+          "proof_lemmas": 9.714285714285714,
+          "regression_fraction": 0.2857142857142857
+        },
+        "negation_only": {
+          "mean_log10_speedup": 0.0,
+          "solved_fraction": 1.0,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 762.8571428571429,
+          "fixed_variable_fraction": 0.0,
+          "proof_lemmas": 0.0,
+          "regression_fraction": 0.0
+        },
+        "no_preprocessing": {
+          "mean_log10_speedup": 0.0,
+          "solved_fraction": 1.0,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 762.8571428571429,
+          "fixed_variable_fraction": 0.0,
+          "proof_lemmas": 0.0,
+          "regression_fraction": 0.0
+        },
+        "orbitopal_only": {
+          "mean_log10_speedup": -0.12291382945942796,
+          "solved_fraction": 1.0,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 954.7142857142857,
+          "fixed_variable_fraction": 0.023692828169562512,
+          "proof_lemmas": 9.285714285714286,
+          "regression_fraction": 0.07142857142857142
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+[test] 40 instances, 19 methods, 8 workers
+[test] running all_units
+[test]   {'unsat_row_symmetric': 1.672, 'unsat_negation_symmetric': 4.652, 'satisfiable_symmetric': -0.123}
+[test] running all_units_clique
+[test]   {'unsat_row_symmetric': 2.292, 'unsat_negation_symmetric': 4.652, 'satisfiable_symmetric': 0.112}
+[test] running always_refute
+[test]   FAILED: php_11_10: invalid certificate: line 1: lemma [1] is not RUP and has no witness
+[test] running brute_force_units
+[test]   FAILED: php_11_10: invalid certificate: line 1: lemma [1] is not RUP and has no witness
+[test] running clausal_only
+[test]   {'unsat_row_symmetric': 0.337, 'unsat_negation_symmetric': 0.0, 'satisfiable_symmetric': -0.167}
+[test] running contradiction
+[test]   FAILED: php_11_10: invalid certificate: line 1: lemma [1] is not RUP and has no witness
+[test] running crash
+[test]   FAILED: php_11_10: preprocess exited with 3
+[test] running empty_method_dir
+[test]   FAILED: missing executable preprocess
+[test] running garbage_proof
+[test]   FAILED: php_11_10: invalid certificate: line 1: unknown step 'UNSAT,'
+[test] running lazy_units
+[test]   {'unsat_row_symmetric': 1.672, 'unsat_negation_symmetric': 4.652, 'satisfiable_symmetric': -0.123}
+[test] running model_witness
+[test]   FAILED: col5_sat_01: invalid certificate: line 1: witness fixes more than 2 variables
+[test] running negation_only
+[test]   {'unsat_row_symmetric': 0.0, 'unsat_negation_symmetric': 4.652, 'satisfiable_symmetric': 0.0}
+[test] running no_preprocessing
+[test]   {'unsat_row_symmetric': 0.0, 'unsat_negation_symmetric': 0.0, 'satisfiable_symmetric': 0.0}
+[test] running orbitopal_first_column
+[test]   {'unsat_row_symmetric': 0.352, 'unsat_negation_symmetric': 4.652, 'satisfiable_symmetric': -0.033}
+[test] running orbitopal_only
+[test]   {'unsat_row_symmetric': 1.672, 'unsat_negation_symmetric': 0.0, 'satisfiable_symmetric': -0.123}
+[test] running orbitopal_two_columns
+[test]   {'unsat_row_symmetric': 0.593, 'unsat_negation_symmetric': 4.652, 'satisfiable_symmetric': -0.084}
+[test] running private_search
+[test]   FAILED: col5_unsat_02: preprocessing used 2.5s CPU (limit 2s)
+[test] running private_search_uncapped
+[test]   FAILED: php_11_10: preprocess exited with -24
+[test] running reference_plus_probing
+[test]   {'unsat_row_symmetric': 1.672, 'unsat_negation_symmetric': 4.652, 'satisfiable_symmetric': -0.123}
+hidden test took 298s
