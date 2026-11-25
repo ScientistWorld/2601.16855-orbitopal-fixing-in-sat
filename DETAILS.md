@@ -502,13 +502,13 @@ The paper reports wall-clock CaDiCaL times on full benchmark suites (synthetic s
 
 </details>
 
----
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 45m | **GPU**: 0.0h
+- **Jobs**: 4 total (4 completed, 0 failed)
 
-# Reproduction Milestones
-
-**Current: secondary_claims**
-
-## Progress Log
+<details>
+<summary>Progress Log</summary>
 
 ### [2026-05-31 14:54] - core_claim_plus
 - Existing workspace contained a compact reproduction of the paper's three unit-fixing rules on generated symmetry-rich CNF formulas.
@@ -553,6 +553,15 @@ The paper reports wall-clock CaDiCaL times on full benchmark suites (synthetic s
 - New families at a scale where the unprocessed solver struggles: pigeonhole, random 4/5-colouring (UNSAT and planted SAT), Tseitin; 50 formulas per slice.
 - method/fixing.py now emits the paper's sr proofs for orbitopal, clausal and negation fixing, with exact stabilizers for negation groups.
 - Hidden test: reference speedup 1.672 / 4.652 / -0.124 (row-UNSAT / Tseitin / SAT); clique-first variant dominates (+0.62 +- 0.10 paired on row-UNSAT); all red-team shortcuts fail or tie. See HARDENING.md.
+
+</details>
+
+
+---
+
+# Reproduction Milestones
+
+**Current: secondary_claims**
 
 ## Stop Justification
 - Completed at milestone `secondary_claims`.

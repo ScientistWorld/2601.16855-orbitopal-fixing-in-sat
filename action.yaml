@@ -1,6 +1,4 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: secondary_claims
-notes: "Confirmation run: reproduce reference (train+hidden test) with the 24-formula, 6-seed satisfiable experiment, then the hardening audit (variants and shortcuts through the hidden test)."
+notes: "Hardened gym: certified (sr) unit-only outputs run on hidden formulas, CDCL conflict effort; clique-first variant beats reference (+0.62+-0.10), all shortcuts fail or tie; validate.py (default and --post-design) passes; see HARDENING.md."
