@@ -42,5 +42,11 @@
 - Added explicit notes to `reference.json` explaining the scaled hardware-independent benchmark targets relative to the paper's full wall-clock tables.
 - Removed tracked generated job logs and trajectory traces from the source tree; milestone remains `secondary_claims`.
 
+### [2026-11-25] - secondary_claims (iteration 11, hardening)
+- Rebuilt the test around the paper's guarantees: methods emit substitution-redundancy certificates; the evaluator checks them against formulas it alone holds and solves original formula + certified units with a deterministic CDCL solver (conflicts, PAR-2, private seeds).
+- New families at a scale where the unprocessed solver struggles: pigeonhole, random 4/5-colouring (UNSAT and planted SAT), Tseitin; 50 formulas per slice.
+- method/fixing.py now emits the paper's sr proofs for orbitopal, clausal and negation fixing, with exact stabilizers for negation groups.
+- Hidden test: reference speedup 1.672 / 4.652 / -0.124 (row-UNSAT / Tseitin / SAT); clique-first variant dominates (+0.62 +- 0.10 paired on row-UNSAT); all red-team shortcuts fail or tie. See HARDENING.md.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.

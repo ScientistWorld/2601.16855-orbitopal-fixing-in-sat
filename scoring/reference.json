@@ -39,7 +39,48 @@
       "results": {
         "all_units": {
           "type": "proposed",
-          "mean_log10_speedup": 0.0
+          "mean_log10_speedup": 1.671679,
+          "solved_fraction": 0.962963,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 5010.37037,
+          "fixed_variable_fraction": 0.115188,
+          "proof_lemmas": 21.333333
+        },
+        "clausal_only": {
+          "type": "proposed",
+          "mean_log10_speedup": 0.336823,
+          "solved_fraction": 0.62963,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 22025.87037,
+          "fixed_variable_fraction": 0.025948,
+          "proof_lemmas": 15.055556
+        },
+        "negation_only": {
+          "type": "proposed",
+          "mean_log10_speedup": 0.0,
+          "solved_fraction": 0.518519,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 30041.981481,
+          "fixed_variable_fraction": 0.0,
+          "proof_lemmas": 0.0
+        },
+        "no_preprocessing": {
+          "type": "baseline",
+          "mean_log10_speedup": 0.0,
+          "solved_fraction": 0.518519,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 30041.981481,
+          "fixed_variable_fraction": 0.0,
+          "proof_lemmas": 0.0
+        },
+        "orbitopal_only": {
+          "type": "proposed",
+          "mean_log10_speedup": 1.671679,
+          "solved_fraction": 0.962963,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 5010.37037,
+          "fixed_variable_fraction": 0.113244,
+          "proof_lemmas": 20.777778
         }
       },
       "notes": "Scaled: generated instances (18 per slice) and conflicts of a deterministic pure-Python CDCL solver under a 25k-conflict budget (PAR-2) instead of CaDiCaL wall-clock on the 137-formula synthetic suite."
@@ -83,7 +124,48 @@
       "results": {
         "all_units": {
           "type": "proposed",
-          "mean_log10_speedup": 0.0
+          "mean_log10_speedup": 4.651991,
+          "solved_fraction": 1.0,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 0.0,
+          "fixed_variable_fraction": 0.516496,
+          "proof_lemmas": 32.0
+        },
+        "clausal_only": {
+          "type": "proposed",
+          "mean_log10_speedup": 0.0,
+          "solved_fraction": 0.083333,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 46987.25,
+          "fixed_variable_fraction": 0.0,
+          "proof_lemmas": 0.0
+        },
+        "negation_only": {
+          "type": "proposed",
+          "mean_log10_speedup": 4.651991,
+          "solved_fraction": 1.0,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 0.0,
+          "fixed_variable_fraction": 0.516496,
+          "proof_lemmas": 32.0
+        },
+        "no_preprocessing": {
+          "type": "baseline",
+          "mean_log10_speedup": 0.0,
+          "solved_fraction": 0.083333,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 46987.25,
+          "fixed_variable_fraction": 0.0,
+          "proof_lemmas": 0.0
+        },
+        "orbitopal_only": {
+          "type": "proposed",
+          "mean_log10_speedup": 0.0,
+          "solved_fraction": 0.083333,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 46987.25,
+          "fixed_variable_fraction": 0.0,
+          "proof_lemmas": 0.0
         }
       },
       "notes": "Scaled: 8 generated Tseitin formulas per slice (24-38 vertices); unprocessed CDCL mostly exhausts the budget."
@@ -132,7 +214,53 @@
       "results": {
         "all_units": {
           "type": "proposed",
-          "mean_log10_speedup": 0.0
+          "mean_log10_speedup": -0.123899,
+          "solved_fraction": 0.923611,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 9877.194444,
+          "fixed_variable_fraction": 0.016124,
+          "proof_lemmas": 8.333333,
+          "regression_fraction": 0.291667
+        },
+        "clausal_only": {
+          "type": "proposed",
+          "mean_log10_speedup": 0.07506,
+          "solved_fraction": 0.965278,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 5826.333333,
+          "fixed_variable_fraction": 0.006385,
+          "proof_lemmas": 9.0,
+          "regression_fraction": 0.125
+        },
+        "negation_only": {
+          "type": "proposed",
+          "mean_log10_speedup": 0.0,
+          "solved_fraction": 0.958333,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 7190.090278,
+          "fixed_variable_fraction": 0.0,
+          "proof_lemmas": 0.0,
+          "regression_fraction": 0.0
+        },
+        "no_preprocessing": {
+          "type": "baseline",
+          "mean_log10_speedup": 0.0,
+          "solved_fraction": 0.958333,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 7190.090278,
+          "fixed_variable_fraction": 0.0,
+          "proof_lemmas": 0.0,
+          "regression_fraction": 0.0
+        },
+        "orbitopal_only": {
+          "type": "proposed",
+          "mean_log10_speedup": -0.123899,
+          "solved_fraction": 0.923611,
+          "certificate_valid": 1.0,
+          "mean_conflicts": 9877.194444,
+          "fixed_variable_fraction": 0.016124,
+          "proof_lemmas": 8.333333,
+          "regression_fraction": 0.291667
         }
       },
       "notes": "Scaled: 24 planted 4/5-colouring formulas per slice, 6 solver seeds each; the paper measures regressions on the anniversary-track satisfiable formulas."

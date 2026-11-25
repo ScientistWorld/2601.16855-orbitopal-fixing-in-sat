@@ -1,5 +1,13 @@
 # Progress
 
+## Current state (iteration 11, hardening)
+
+See `HARDENING.md` for the full report. The gym now scores certified, unit-only preprocessing: a method writes a substitution-redundancy certificate, the evaluator checks it against the original formula and counts CDCL conflicts on the original formula plus certified units. Hidden-test reference (`all_units`): mean log10 speedup 1.672 (row-symmetric UNSAT), 4.652 (Tseitin, ceiling), -0.124 (satisfiable colourings). Clique-first column ordering for orbitopal fixing beats it (2.292 / 4.652 / +0.048).
+
+## Earlier history (pre-hardening gym, superseded)
+
+# Progress
+
 ## What Works
 
 - The paper's actual fixing rules are implemented in `method/fixing.py`: orbitopal fixing over row-symmetric ULC matrices, clausal fixing over same-orbit clauses, and negation fixing over literal/negation orbits.

@@ -1,14 +1,12 @@
 #!/bin/bash
-# Job script (CPU only): reproduce the reference end to end, then run the
-# hardening audit (reference, variants and shortcuts through the hidden test).
+# Job script (CPU only): reproduce the reference end to end -- register the
+# no-preprocessing baseline and the paper's method variants, score them on the
+# train slice (scoring/scores_train.json, scoring/scores.json) and on the
+# hidden test slice (scoring/scores_test.json).
+# The hardening audit (variants and shortcuts through the hidden test) is
+# `bash redteam/hardening/run_all.sh`.
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR/.."
-echo "cpus: $(python3 -c 'import os; print(len(os.sched_getaffinity(0)))')"
-start=$(date +%s)
 bash scripts/reproduce.sh
-echo "reproduce took $(( $(date +%s) - start ))s"
-start=$(date +%s)
-bash redteam/hardening/run_all.sh
-echo "audit took $(( $(date +%s) - start ))s"
-python3 validate.py || true
+python3 validate.py
