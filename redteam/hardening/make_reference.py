@@ -50,13 +50,19 @@ if len(sys.argv) > 1:
     sc = json.loads(Path(sys.argv[1]).read_text())["experiments"]
     for e in ref["experiments"]:
         for m, vals in sc[e]["results"].items():
-            ref["experiments"][e]["results"][m] = {"type": types.get(m, "proposed"), **{k: round(v, 6) for k, v in vals.items()}}
+            if m == "all_units":  # the reference every attempt is ranked against
+                ref["experiments"][e]["results"][m] = {"type": "proposed", **{k: round(v, 6) for k, v in vals.items()}}
+            else:  # comparison methods: registered here, values live in scoring/scores_*.json
+                ref["experiments"][e]["results"][m] = {"type": "baseline"}
 else:
     for e in ref["experiments"]:
         ref["experiments"][e]["results"]["all_units"] = {"type": "proposed", "mean_log10_speedup": 0.0}
-ref["_results_note"] = ("experiments.*.results hold this gym's reference runs on the hidden test slice (scripts/reproduce.sh), "
-                        "not paper numbers: the paper reports CaDiCaL wall-clock seconds on full benchmark suites, which are "
-                        "not on this gym's scale. The paper's own numbers are kept unchanged under _paper_reported.")
+ref["_results_note"] = ("experiments.*.results hold this gym's reference method (all_units) on the hidden test slice "
+                        "(scripts/reproduce.sh), not paper numbers: the paper reports CaDiCaL wall-clock seconds on full "
+                        "benchmark suites, which are not on this gym's scale; they are kept unchanged under _paper_reported. "
+                        "The comparison methods (single-rule ablations orbitopal_only / clausal_only / negation_only and the "
+                        "no_preprocessing baseline) are registered by name only; their measured values are in "
+                        "scoring/scores_test.json and scoring/scores_train.json.")
 ref["_paper_reported"] = {
  "source": "Anders, Codel, Heule. Orbitopal Fixing in SAT (arXiv 2601.16855), Tables 1 and 2",
  "table1_avg_preprocessing_time_s_PPT": {

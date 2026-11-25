@@ -47,40 +47,16 @@
           "proof_lemmas": 21.333333
         },
         "clausal_only": {
-          "type": "proposed",
-          "mean_log10_speedup": 0.336823,
-          "solved_fraction": 0.62963,
-          "certificate_valid": 1.0,
-          "mean_conflicts": 22025.87037,
-          "fixed_variable_fraction": 0.025948,
-          "proof_lemmas": 15.055556
+          "type": "baseline"
         },
         "negation_only": {
-          "type": "proposed",
-          "mean_log10_speedup": 0.0,
-          "solved_fraction": 0.518519,
-          "certificate_valid": 1.0,
-          "mean_conflicts": 30041.981481,
-          "fixed_variable_fraction": 0.0,
-          "proof_lemmas": 0.0
+          "type": "baseline"
         },
         "no_preprocessing": {
-          "type": "baseline",
-          "mean_log10_speedup": 0.0,
-          "solved_fraction": 0.518519,
-          "certificate_valid": 1.0,
-          "mean_conflicts": 30041.981481,
-          "fixed_variable_fraction": 0.0,
-          "proof_lemmas": 0.0
+          "type": "baseline"
         },
         "orbitopal_only": {
-          "type": "proposed",
-          "mean_log10_speedup": 1.671679,
-          "solved_fraction": 0.962963,
-          "certificate_valid": 1.0,
-          "mean_conflicts": 5010.37037,
-          "fixed_variable_fraction": 0.113244,
-          "proof_lemmas": 20.777778
+          "type": "baseline"
         }
       },
       "notes": "Scaled: generated instances (18 per slice) and conflicts of a deterministic pure-Python CDCL solver under a 25k-conflict budget (PAR-2) instead of CaDiCaL wall-clock on the 137-formula synthetic suite."
@@ -132,40 +108,16 @@
           "proof_lemmas": 32.0
         },
         "clausal_only": {
-          "type": "proposed",
-          "mean_log10_speedup": 0.0,
-          "solved_fraction": 0.083333,
-          "certificate_valid": 1.0,
-          "mean_conflicts": 46987.25,
-          "fixed_variable_fraction": 0.0,
-          "proof_lemmas": 0.0
+          "type": "baseline"
         },
         "negation_only": {
-          "type": "proposed",
-          "mean_log10_speedup": 4.651991,
-          "solved_fraction": 1.0,
-          "certificate_valid": 1.0,
-          "mean_conflicts": 0.0,
-          "fixed_variable_fraction": 0.516496,
-          "proof_lemmas": 32.0
+          "type": "baseline"
         },
         "no_preprocessing": {
-          "type": "baseline",
-          "mean_log10_speedup": 0.0,
-          "solved_fraction": 0.083333,
-          "certificate_valid": 1.0,
-          "mean_conflicts": 46987.25,
-          "fixed_variable_fraction": 0.0,
-          "proof_lemmas": 0.0
+          "type": "baseline"
         },
         "orbitopal_only": {
-          "type": "proposed",
-          "mean_log10_speedup": 0.0,
-          "solved_fraction": 0.083333,
-          "certificate_valid": 1.0,
-          "mean_conflicts": 46987.25,
-          "fixed_variable_fraction": 0.0,
-          "proof_lemmas": 0.0
+          "type": "baseline"
         }
       },
       "notes": "Scaled: 8 generated Tseitin formulas per slice (24-38 vertices); unprocessed CDCL mostly exhausts the budget."
@@ -223,50 +175,22 @@
           "regression_fraction": 0.291667
         },
         "clausal_only": {
-          "type": "proposed",
-          "mean_log10_speedup": 0.07506,
-          "solved_fraction": 0.965278,
-          "certificate_valid": 1.0,
-          "mean_conflicts": 5826.333333,
-          "fixed_variable_fraction": 0.006385,
-          "proof_lemmas": 9.0,
-          "regression_fraction": 0.125
+          "type": "baseline"
         },
         "negation_only": {
-          "type": "proposed",
-          "mean_log10_speedup": 0.0,
-          "solved_fraction": 0.958333,
-          "certificate_valid": 1.0,
-          "mean_conflicts": 7190.090278,
-          "fixed_variable_fraction": 0.0,
-          "proof_lemmas": 0.0,
-          "regression_fraction": 0.0
+          "type": "baseline"
         },
         "no_preprocessing": {
-          "type": "baseline",
-          "mean_log10_speedup": 0.0,
-          "solved_fraction": 0.958333,
-          "certificate_valid": 1.0,
-          "mean_conflicts": 7190.090278,
-          "fixed_variable_fraction": 0.0,
-          "proof_lemmas": 0.0,
-          "regression_fraction": 0.0
+          "type": "baseline"
         },
         "orbitopal_only": {
-          "type": "proposed",
-          "mean_log10_speedup": -0.123899,
-          "solved_fraction": 0.923611,
-          "certificate_valid": 1.0,
-          "mean_conflicts": 9877.194444,
-          "fixed_variable_fraction": 0.016124,
-          "proof_lemmas": 8.333333,
-          "regression_fraction": 0.291667
+          "type": "baseline"
         }
       },
       "notes": "Scaled: 24 planted 4/5-colouring formulas per slice, 6 solver seeds each; the paper measures regressions on the anniversary-track satisfiable formulas."
     }
   },
-  "_results_note": "experiments.*.results hold this gym's reference runs on the hidden test slice (scripts/reproduce.sh), not paper numbers: the paper reports CaDiCaL wall-clock seconds on full benchmark suites, which are not on this gym's scale. The paper's own numbers are kept unchanged under _paper_reported.",
+  "_results_note": "experiments.*.results hold this gym's reference method (all_units) on the hidden test slice (scripts/reproduce.sh), not paper numbers: the paper reports CaDiCaL wall-clock seconds on full benchmark suites, which are not on this gym's scale; they are kept unchanged under _paper_reported. The comparison methods (single-rule ablations orbitopal_only / clausal_only / negation_only and the no_preprocessing baseline) are registered by name only; their measured values are in scoring/scores_test.json and scoring/scores_train.json.",
   "_paper_reported": {
     "source": "Anders, Codel, Heule. Orbitopal Fixing in SAT (arXiv 2601.16855), Tables 1 and 2",
     "table1_avg_preprocessing_time_s_PPT": {
