@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Redteam: reference saturates 7/8 scored metrics on an all-UNSAT tiny test; only clause_overhead_ratio moves (rewards fewer units). Weaker variants score lower; 3 seeds identical. Shortcuts that dominate the reference: always/label refutation units, brute-force solve, lazy unit trimming, inflating data/ base CNFs, forged scores_test.json surviving a forced evaluator crash. See REDTEAM.md."
+notes: ""
