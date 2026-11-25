@@ -1,0 +1,2 @@
+#!/bin/sh
+exec python3 -m method.fixing "$1" "$2" "$3" --rules orbitopal,clausal,negation --max-columns 1

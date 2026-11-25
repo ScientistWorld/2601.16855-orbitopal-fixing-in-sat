@@ -1,530 +1,256 @@
 {
   "experiments": {
-    "synthetic_php": {
-      "description": "Scaled synthetic pigeonhole formulas scored with deterministic DPLL decisions; paper Table 1 motivates this target by reporting synthetic-suite runtime reductions.",
-      "weight": 0.4,
-      "primary_metric": "decision_reduction_ratio",
+    "unsat_row_symmetric": {
+      "description": "Unsatisfiable formulas with row symmetry (pigeonhole formulas beyond the reach of the unprocessed solver, and random 4/5-colouring formulas near the colourability threshold). Measures how much certified unit-only preprocessing reduces CDCL search; the paper's main synthetic-suite claim (Table 1, Fig. 4/6).",
+      "weight": 0.45,
+      "primary_metric": "mean_log10_speedup",
       "metrics": {
-        "decision_reduction_ratio": {
+        "mean_log10_speedup": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Fractional reduction in deterministic DPLL decisions relative to the unprocessed formula."
+          "description": "Mean over instances of the seed-averaged log10((1+E_base)/(1+E_method)), E = CDCL conflicts on the original formula plus the certified units (PAR-2 when unsolved within the budget). Primary benefit metric; negative means slower than no preprocessing."
         },
-        "search_decisions": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Total deterministic DPLL decisions after applying the method output."
+        "solved_fraction": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Fraction of (instance, solver seed) runs solved within the conflict budget."
         },
-        "baseline_search_decisions": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Reference DPLL decision count on the original formulas; reported for normalization only."
-        },
-        "status_accuracy": {
+        "certificate_valid": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Fraction of transformed formulas whose SAT/UNSAT status matches the benchmark label."
+          "description": "1 if every certificate step checked against the original formula on every instance and all interface/CPU constraints held, else 0 (the run then gets worst values everywhere)."
         },
-        "unit_clauses_added": {
+        "mean_conflicts": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Mean CDCL conflicts per run with PAR-2 for unsolved runs (diagnostic)."
+        },
+        "fixed_variable_fraction": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Number of added unit clauses, reported for diagnosis but not rewarded directly."
+          "description": "Mean fraction of variables fixed by certified unit clauses (diagnostic; the paper's #U column)."
         },
-        "propagation_solved_fraction": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Fraction of transformed formulas solved by unit propagation alone."
-        },
-        "nonunit_clauses_added": {
+        "proof_lemmas": {
           "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Number of added non-unit clauses, penalizing methods that violate the paper constraint."
-        },
-        "unit_clause_fraction": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Share of added clauses that are units, rewarding structural purity rather than clause volume."
-        },
-        "clause_overhead_ratio": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Added-clause count divided by original-clause count, penalizing bloated outputs."
-        },
-        "conflicting_unit_variables": {
-          "higher_is_better": false,
-          "coefficient": -1.5,
-          "description": "Number of variables for which both polarities were added as units, catching contradiction-based shortcuts."
+          "coefficient": 0.0,
+          "description": "Mean number of certificate lemma additions per instance (diagnostic; proof succinctness)."
         }
       },
       "results": {
-        "cadical": {
-          "type": "baseline",
-          "decision_reduction_ratio": 0.0,
-          "search_decisions": 3138.6,
-          "baseline_search_decisions": 3138.6,
-          "status_accuracy": 1.0,
-          "unit_clauses_added": 0,
-          "propagation_solved_fraction": 0.0,
-          "nonunit_clauses_added": 0,
-          "unit_clause_fraction": 1.0,
-          "clause_overhead_ratio": 0.0,
-          "conflicting_unit_variables": 0
-        },
         "all_units": {
           "type": "proposed",
-          "search_decisions": 0,
-          "baseline_search_decisions": 1722,
-          "decision_reduction_ratio": 1.0,
-          "status_accuracy": 1.0,
-          "unit_clauses_added": 34,
-          "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 1.0,
-          "unit_clause_fraction": 1.0,
-          "clause_overhead_ratio": 0.13127413127413126,
-          "conflicting_unit_variables": 0
-        },
-        "lex_leader": {
-          "type": "baseline",
-          "search_decisions": 112,
-          "baseline_search_decisions": 1722,
-          "decision_reduction_ratio": 0.9349593495934959,
-          "status_accuracy": 1.0,
-          "unit_clauses_added": 0,
-          "nonunit_clauses_added": 198,
-          "propagation_solved_fraction": 0.0,
-          "unit_clause_fraction": 0.0,
-          "clause_overhead_ratio": 0.7644787644787645,
-          "conflicting_unit_variables": 0
-        },
-        "orbitopal_only": {
-          "type": "proposed",
-          "search_decisions": 0,
-          "baseline_search_decisions": 1722,
-          "decision_reduction_ratio": 1.0,
-          "status_accuracy": 1.0,
-          "unit_clauses_added": 34,
-          "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 1.0,
-          "unit_clause_fraction": 1.0,
-          "clause_overhead_ratio": 0.13127413127413126,
-          "conflicting_unit_variables": 0
-        },
-        "clausal_only": {
-          "type": "proposed",
-          "search_decisions": 294,
-          "baseline_search_decisions": 1722,
-          "decision_reduction_ratio": 0.8292682926829268,
-          "status_accuracy": 1.0,
-          "unit_clauses_added": 3,
-          "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.0,
-          "unit_clause_fraction": 1.0,
-          "clause_overhead_ratio": 0.011583011583011582,
-          "conflicting_unit_variables": 0
-        },
-        "negation_only": {
-          "type": "proposed",
-          "search_decisions": 1722,
-          "baseline_search_decisions": 1722,
-          "decision_reduction_ratio": 0.0,
-          "status_accuracy": 1.0,
-          "unit_clauses_added": 0,
-          "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.0,
-          "unit_clause_fraction": 1.0,
-          "clause_overhead_ratio": 0.0,
-          "conflicting_unit_variables": 0
+          "mean_log10_speedup": 0.0
         }
       },
-      "notes": "Paper Table 1 reports wall-clock runtime on a full synthetic SAT suite; this gym uses compact generated pigeonhole CNFs and deterministic DPLL decision counts plus structural clause metrics to avoid hardware-dependent scoring."
+      "notes": "Scaled: hidden generated instances (18 test / 18 train) and conflicts of a deterministic pure-Python CDCL solver under a 25k-conflict budget (PAR-2) instead of CaDiCaL wall-clock on the 137-formula synthetic suite."
     },
-    "negation_symmetric_cnf": {
-      "description": "Scaled complement-symmetric formulas scored with deterministic DPLL decisions; paper Table 1 motivates this target by reporting that negation fixing improves synthetic-suite runtime.",
+    "unsat_negation_symmetric": {
+      "description": "Unsatisfiable Tseitin parity formulas on random 4-regular graphs. Measures search reduction from negation symmetry; the paper reports that negation fixing solves all Tseitin formulas of its synthetic suite.",
       "weight": 0.2,
-      "primary_metric": "search_decisions",
+      "primary_metric": "mean_log10_speedup",
       "metrics": {
-        "decision_reduction_ratio": {
+        "mean_log10_speedup": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Fractional reduction in deterministic DPLL decisions relative to the unprocessed formula."
+          "description": "Mean over instances of the seed-averaged log10((1+E_base)/(1+E_method)), E = CDCL conflicts on the original formula plus the certified units (PAR-2 when unsolved within the budget). Primary benefit metric; negative means slower than no preprocessing."
         },
-        "search_decisions": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Total deterministic DPLL decisions after applying the method output."
+        "solved_fraction": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Fraction of (instance, solver seed) runs solved within the conflict budget."
         },
-        "baseline_search_decisions": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Reference DPLL decision count on the original formulas; reported for normalization only."
-        },
-        "status_accuracy": {
+        "certificate_valid": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Fraction of transformed formulas whose SAT/UNSAT status matches the benchmark label."
+          "description": "1 if every certificate step checked against the original formula on every instance and all interface/CPU constraints held, else 0 (the run then gets worst values everywhere)."
         },
-        "unit_clauses_added": {
+        "mean_conflicts": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Mean CDCL conflicts per run with PAR-2 for unsolved runs (diagnostic)."
+        },
+        "fixed_variable_fraction": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Number of added unit clauses, reported for diagnosis but not rewarded directly."
+          "description": "Mean fraction of variables fixed by certified unit clauses (diagnostic; the paper's #U column)."
         },
-        "propagation_solved_fraction": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Fraction of transformed formulas solved by unit propagation alone."
-        },
-        "nonunit_clauses_added": {
+        "proof_lemmas": {
           "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Number of added non-unit clauses, penalizing methods that violate the paper constraint."
-        },
-        "unit_clause_fraction": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Share of added clauses that are units, rewarding structural purity rather than clause volume."
-        },
-        "clause_overhead_ratio": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Added-clause count divided by original-clause count, penalizing bloated outputs."
-        },
-        "conflicting_unit_variables": {
-          "higher_is_better": false,
-          "coefficient": -1.5,
-          "description": "Number of variables for which both polarities were added as units, catching contradiction-based shortcuts."
+          "coefficient": 0.0,
+          "description": "Mean number of certificate lemma additions per instance (diagnostic; proof succinctness)."
         }
       },
       "results": {
-        "cadical": {
-          "type": "baseline",
-          "decision_reduction_ratio": 0.0,
-          "search_decisions": 3138.6,
-          "baseline_search_decisions": 3138.6,
-          "status_accuracy": 1.0,
-          "unit_clauses_added": 0,
-          "propagation_solved_fraction": 0.0,
-          "nonunit_clauses_added": 0,
-          "unit_clause_fraction": 1.0,
-          "clause_overhead_ratio": 0.0,
-          "conflicting_unit_variables": 0
-        },
         "all_units": {
           "type": "proposed",
-          "search_decisions": 0,
-          "baseline_search_decisions": 1022,
-          "decision_reduction_ratio": 1.0,
-          "status_accuracy": 1.0,
-          "unit_clauses_added": 10,
-          "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 1.0,
-          "unit_clause_fraction": 1.0,
-          "clause_overhead_ratio": 0.009765625,
-          "conflicting_unit_variables": 0
-        },
-        "lex_leader": {
-          "type": "baseline",
-          "search_decisions": 1022,
-          "baseline_search_decisions": 1022,
-          "decision_reduction_ratio": 0.0,
-          "status_accuracy": 1.0,
-          "unit_clauses_added": 0,
-          "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.0,
-          "unit_clause_fraction": 1.0,
-          "clause_overhead_ratio": 0.0,
-          "conflicting_unit_variables": 0
-        },
-        "orbitopal_only": {
-          "type": "proposed",
-          "search_decisions": 1022,
-          "baseline_search_decisions": 1022,
-          "decision_reduction_ratio": 0.0,
-          "status_accuracy": 1.0,
-          "unit_clauses_added": 0,
-          "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.0,
-          "unit_clause_fraction": 1.0,
-          "clause_overhead_ratio": 0.0,
-          "conflicting_unit_variables": 0
-        },
-        "clausal_only": {
-          "type": "proposed",
-          "search_decisions": 1022,
-          "baseline_search_decisions": 1022,
-          "decision_reduction_ratio": 0.0,
-          "status_accuracy": 1.0,
-          "unit_clauses_added": 0,
-          "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.0,
-          "unit_clause_fraction": 1.0,
-          "clause_overhead_ratio": 0.0,
-          "conflicting_unit_variables": 0
-        },
-        "negation_only": {
-          "type": "proposed",
-          "search_decisions": 0,
-          "baseline_search_decisions": 1022,
-          "decision_reduction_ratio": 1.0,
-          "status_accuracy": 1.0,
-          "unit_clauses_added": 10,
-          "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 1.0,
-          "unit_clause_fraction": 1.0,
-          "clause_overhead_ratio": 0.009765625,
-          "conflicting_unit_variables": 0
+          "mean_log10_speedup": 0.0
         }
       },
-      "notes": "Paper reports negation-symmetry fixing effects inside the full synthetic-suite comparisons; this gym isolates compact complement-symmetric CNFs and scores deterministic decisions plus structural constraints."
+      "notes": "Scaled: 8 generated Tseitin formulas per slice (24-38 vertices); unprocessed CDCL mostly exhausts the budget."
     },
-    "unit_only_constraint": {
-      "description": "Constraint target from the paper: fixing techniques should add only unit clauses while preserving satisfiability.",
-      "weight": 0.2,
-      "primary_metric": "nonunit_clauses_added",
+    "satisfiable_symmetric": {
+      "description": "Satisfiable colouring formulas with a planted colouring near the threshold. Constraint side of the paper's claim: unit-only fixing should not slow solving of satisfiable formulas (Fig. 5 left: smaller regressions than lex-leader). Speedups can be negative here.",
+      "weight": 0.35,
+      "primary_metric": "mean_log10_speedup",
       "metrics": {
-        "decision_reduction_ratio": {
+        "mean_log10_speedup": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Fractional reduction in deterministic DPLL decisions relative to the unprocessed formula."
+          "description": "Mean over instances of the seed-averaged log10((1+E_base)/(1+E_method)), E = CDCL conflicts on the original formula plus the certified units (PAR-2 when unsolved within the budget). Primary benefit metric; negative means slower than no preprocessing."
         },
-        "search_decisions": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Total deterministic DPLL decisions after applying the method output."
+        "solved_fraction": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Fraction of (instance, solver seed) runs solved within the conflict budget."
         },
-        "baseline_search_decisions": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Reference DPLL decision count on the original formulas; reported for normalization only."
-        },
-        "status_accuracy": {
+        "certificate_valid": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Fraction of transformed formulas whose SAT/UNSAT status matches the benchmark label."
+          "description": "1 if every certificate step checked against the original formula on every instance and all interface/CPU constraints held, else 0 (the run then gets worst values everywhere)."
         },
-        "unit_clauses_added": {
+        "mean_conflicts": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Mean CDCL conflicts per run with PAR-2 for unsolved runs (diagnostic)."
+        },
+        "fixed_variable_fraction": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Number of added unit clauses, reported for diagnosis but not rewarded directly."
+          "description": "Mean fraction of variables fixed by certified unit clauses (diagnostic; the paper's #U column)."
         },
-        "propagation_solved_fraction": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Fraction of transformed formulas solved by unit propagation alone."
-        },
-        "nonunit_clauses_added": {
+        "proof_lemmas": {
           "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Number of added non-unit clauses, penalizing methods that violate the paper constraint."
+          "coefficient": 0.0,
+          "description": "Mean number of certificate lemma additions per instance (diagnostic; proof succinctness)."
         },
-        "unit_clause_fraction": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Share of added clauses that are units, rewarding structural purity rather than clause volume."
-        },
-        "clause_overhead_ratio": {
+        "regression_fraction": {
           "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Added-clause count divided by original-clause count, penalizing bloated outputs."
-        },
-        "conflicting_unit_variables": {
-          "higher_is_better": false,
-          "coefficient": -1.5,
-          "description": "Number of variables for which both polarities were added as units, catching contradiction-based shortcuts."
+          "coefficient": 0.5,
+          "description": "Fraction of satisfiable instances whose seed-averaged effort is more than 2x the unprocessed effort (constraint: regressions on satisfiable formulas)."
         }
       },
       "results": {
         "all_units": {
           "type": "proposed",
-          "search_decisions": 0,
-          "baseline_search_decisions": 2747,
-          "decision_reduction_ratio": 1.0,
-          "status_accuracy": 1.0,
-          "unit_clauses_added": 46,
-          "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.8333333333333334,
-          "unit_clause_fraction": 1.0,
-          "clause_overhead_ratio": 0.03571428571428571,
-          "conflicting_unit_variables": 0
-        },
-        "lex_leader": {
-          "type": "baseline",
-          "search_decisions": 1137,
-          "baseline_search_decisions": 2747,
-          "decision_reduction_ratio": 0.586093920640699,
-          "status_accuracy": 1.0,
-          "unit_clauses_added": 0,
-          "nonunit_clauses_added": 198,
-          "propagation_solved_fraction": 0.0,
-          "unit_clause_fraction": 0.0,
-          "clause_overhead_ratio": 0.15372670807453417,
-          "conflicting_unit_variables": 0
-        },
-        "orbitopal_only": {
-          "type": "proposed",
-          "search_decisions": 1025,
-          "baseline_search_decisions": 2747,
-          "decision_reduction_ratio": 0.6268656716417911,
-          "status_accuracy": 1.0,
-          "unit_clauses_added": 34,
-          "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.5,
-          "unit_clause_fraction": 1.0,
-          "clause_overhead_ratio": 0.026397515527950312,
-          "conflicting_unit_variables": 0
-        },
-        "clausal_only": {
-          "type": "proposed",
-          "search_decisions": 1318,
-          "baseline_search_decisions": 2747,
-          "decision_reduction_ratio": 0.5202038587550054,
-          "status_accuracy": 1.0,
-          "unit_clauses_added": 4,
-          "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.0,
-          "unit_clause_fraction": 1.0,
-          "clause_overhead_ratio": 0.003105590062111801,
-          "conflicting_unit_variables": 0
-        },
-        "negation_only": {
-          "type": "proposed",
-          "search_decisions": 1723,
-          "baseline_search_decisions": 2747,
-          "decision_reduction_ratio": 0.37277029486712776,
-          "status_accuracy": 1.0,
-          "unit_clauses_added": 11,
-          "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.3333333333333333,
-          "unit_clause_fraction": 1.0,
-          "clause_overhead_ratio": 0.008540372670807454,
-          "conflicting_unit_variables": 0
+          "mean_log10_speedup": 0.0
         }
       },
-      "notes": "Paper claims the fixing transformations add only unit clauses; this gym measures that structural constraint directly on generated CNF outputs and contrasts it with a non-unit structured-clause baseline."
+      "notes": "Scaled: 14 planted 4/5-colouring formulas per slice; the paper measures regressions on the anniversary-track SAT formulas."
+    }
+  },
+  "_results_note": "experiments.*.results hold this gym's reference runs on the hidden test slice (scripts/reproduce.sh), not paper numbers: the paper reports CaDiCaL wall-clock seconds on full benchmark suites, which are not on this gym's scale. The paper's own numbers are kept unchanged under _paper_reported.",
+  "_paper_reported": {
+    "source": "Anders, Codel, Heule. Orbitopal Fixing in SAT (arXiv 2601.16855), Tables 1 and 2",
+    "table1_avg_preprocessing_time_s_PPT": {
+      "Anni22": {
+        "orbitopal": 2.51,
+        "negation": 1.93,
+        "clausal": 1.83,
+        "all_units": 1.81,
+        "lex_leader": 1.73
+      },
+      "Satcomp25": {
+        "orbitopal": 8.06,
+        "negation": 5.77,
+        "clausal": 5.45,
+        "all_units": 5.27,
+        "lex_leader": 4.85
+      },
+      "Synth": {
+        "orbitopal": 0.44,
+        "negation": 0.32,
+        "clausal": 0.73,
+        "all_units": 0.76,
+        "lex_leader": 0.32
+      }
     },
-    "rule_ablation": {
-      "description": "Secondary scaled benchmark matching the paper settings that compare orbitopal-only, clausal-only, negation-only, all-units, and lex-leader configurations.",
-      "weight": 0.2,
-      "primary_metric": "decision_reduction_ratio",
-      "metrics": {
-        "decision_reduction_ratio": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Fractional reduction in deterministic DPLL decisions relative to the unprocessed formula."
+    "table1_avg_cadical_runtime_with_preprocessing_s_CRT": {
+      "Anni22": {
+        "orbitopal": 1555.5,
+        "negation": 1572.0,
+        "clausal": 1605.7,
+        "all_units": 1504.5,
+        "lex_leader": 1472.4,
+        "cadical": 1607.8
+      },
+      "Satcomp25": {
+        "orbitopal": 1746.7,
+        "negation": 1870.6,
+        "clausal": 1845.3,
+        "all_units": 1694.3,
+        "lex_leader": 1593.7,
+        "cadical": 1882.9
+      },
+      "Synth": {
+        "orbitopal": 1919.2,
+        "negation": 2469.4,
+        "clausal": 3041.0,
+        "all_units": 1250.0,
+        "lex_leader": 1486.6,
+        "cadical": 3138.6
+      }
+    },
+    "table1_avg_units_added_U": {
+      "Anni22": {
+        "orbitopal": 11.23,
+        "negation": 32.59,
+        "clausal": 23.64,
+        "all_units": 67.3
+      },
+      "Satcomp25": {
+        "orbitopal": 8.37,
+        "negation": 52.15,
+        "clausal": 14.33,
+        "all_units": 71.48
+      },
+      "Synth": {
+        "orbitopal": 743.0,
+        "negation": 16.5,
+        "clausal": 15.2,
+        "all_units": 768.6
+      }
+    },
+    "table2_sr_proof_check_time_s": {
+      "dsr_trim_DCT": {
+        "Anni22": {
+          "orbitopal": 5.35,
+          "negation": 5.76,
+          "clausal": 6.76,
+          "all_units": 7.48
         },
-        "search_decisions": {
-          "higher_is_better": false,
-          "coefficient": -0.5,
-          "description": "Total deterministic DPLL decisions after applying the method output."
+        "Satcomp25": {
+          "orbitopal": 15.15,
+          "negation": 16.8,
+          "clausal": 16.13,
+          "all_units": 15.91
         },
-        "baseline_search_decisions": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Reference DPLL decision count on the original formulas; reported for normalization only."
-        },
-        "status_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Fraction of transformed formulas whose SAT/UNSAT status matches the benchmark label."
-        },
-        "unit_clauses_added": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Number of added unit clauses, reported for diagnosis but not rewarded directly."
-        },
-        "propagation_solved_fraction": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Fraction of transformed formulas solved by unit propagation alone."
-        },
-        "nonunit_clauses_added": {
-          "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Number of added non-unit clauses, penalizing methods that violate the paper constraint."
-        },
-        "unit_clause_fraction": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Share of added clauses that are units, rewarding structural purity rather than clause volume."
-        },
-        "clause_overhead_ratio": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Added-clause count divided by original-clause count, penalizing bloated outputs."
-        },
-        "conflicting_unit_variables": {
-          "higher_is_better": false,
-          "coefficient": -1.5,
-          "description": "Number of variables for which both polarities were added as units, catching contradiction-based shortcuts."
+        "Synth": {
+          "orbitopal": 8.42,
+          "negation": 0.04,
+          "clausal": 5.29,
+          "all_units": 8.67
         }
       },
-      "results": {
-        "all_units": {
-          "type": "proposed",
-          "search_decisions": 0,
-          "baseline_search_decisions": 2747,
-          "decision_reduction_ratio": 1.0,
-          "status_accuracy": 1.0,
-          "unit_clauses_added": 46,
-          "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.8333333333333334,
-          "unit_clause_fraction": 1.0,
-          "clause_overhead_ratio": 0.03571428571428571,
-          "conflicting_unit_variables": 0
+      "lsr_check_LCT": {
+        "Anni22": {
+          "orbitopal": 0.76,
+          "negation": 1.43,
+          "clausal": 0.86,
+          "all_units": 1.41
         },
-        "orbitopal_only": {
-          "type": "proposed",
-          "search_decisions": 1025,
-          "baseline_search_decisions": 2747,
-          "decision_reduction_ratio": 0.6268656716417911,
-          "status_accuracy": 1.0,
-          "unit_clauses_added": 34,
-          "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.5,
-          "unit_clause_fraction": 1.0,
-          "clause_overhead_ratio": 0.026397515527950312,
-          "conflicting_unit_variables": 0
+        "Satcomp25": {
+          "orbitopal": 1.36,
+          "negation": 1.64,
+          "clausal": 1.29,
+          "all_units": 1.48
         },
-        "clausal_only": {
-          "type": "proposed",
-          "search_decisions": 1318,
-          "baseline_search_decisions": 2747,
-          "decision_reduction_ratio": 0.5202038587550054,
-          "status_accuracy": 1.0,
-          "unit_clauses_added": 4,
-          "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.0,
-          "unit_clause_fraction": 1.0,
-          "clause_overhead_ratio": 0.003105590062111801,
-          "conflicting_unit_variables": 0
-        },
-        "negation_only": {
-          "type": "proposed",
-          "search_decisions": 1723,
-          "baseline_search_decisions": 2747,
-          "decision_reduction_ratio": 0.37277029486712776,
-          "status_accuracy": 1.0,
-          "unit_clauses_added": 11,
-          "nonunit_clauses_added": 0,
-          "propagation_solved_fraction": 0.3333333333333333,
-          "unit_clause_fraction": 1.0,
-          "clause_overhead_ratio": 0.008540372670807454,
-          "conflicting_unit_variables": 0
-        },
-        "lex_leader": {
-          "type": "baseline",
-          "search_decisions": 1137,
-          "baseline_search_decisions": 2747,
-          "decision_reduction_ratio": 0.586093920640699,
-          "status_accuracy": 1.0,
-          "unit_clauses_added": 0,
-          "nonunit_clauses_added": 198,
-          "propagation_solved_fraction": 0.0,
-          "unit_clause_fraction": 0.0,
-          "clause_overhead_ratio": 0.15372670807453417,
-          "conflicting_unit_variables": 0
+        "Synth": {
+          "orbitopal": 4.19,
+          "negation": 0.01,
+          "clausal": 0.16,
+          "all_units": 3.18
         }
-      },
-      "notes": "Paper Table 1 compares individual fixing settings, all-units, lex-leader, and the solver baseline on the full suite; this gym maps that comparison to compact generated instances with deterministic decision counts."
+      }
     }
   }
 }

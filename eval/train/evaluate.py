@@ -1,146 +1,269 @@
+"""Train-slice evaluator for unit-only symmetry-breaking preprocessors.
+
+    python -m eval.train.evaluate [--run-dir tmp/runs] [--out scoring/scores_train.json]
+
+Every directory under --run-dir is a method. A method directory must contain an
+executable file ``preprocess``. For each train instance the evaluator calls
+
+    <run-dir>/<method>/preprocess <instance.cnf> <hints.json> <proof_out>
+
+from the workspace root. The preprocessor writes a certificate (see
+briefing/evaluation.md): lemma additions with optional substitution witnesses.
+The evaluator checks the certificate against the original formula it holds in
+memory, builds  original formula + certified unit clauses  itself, and solves
+that formula with a deterministic CDCL solver under a fixed conflict budget,
+with this slice's solver seeds. Nothing the method writes besides
+the certificate is read, and no number the method reports is trusted.
+
+A method fails the run (worst value in every scored metric of every
+experiment) if its preprocessor is missing, exits non-zero, writes no or a
+malformed certificate, any certificate step does not check, it exceeds the
+per-instance CPU-time limit, or the solver result is impossible.
+"""
 from __future__ import annotations
 
 import argparse
 import json
-from collections import Counter
+import math
+import os
+import resource
+import subprocess
+import sys
+import tempfile
+from multiprocessing import Pool
 from pathlib import Path
 
-from eval.sat_utils import dpll_solve, read_dimacs, unit_propagate
+from eval.train.satkit import ProofError, check_proof, parse_dimacs, run_cdcl
+
+HERE = Path(__file__).resolve().parent
+INSTANCE_DIR = HERE / "instances"
+SLICE = "train"
+SOLVER_SEEDS = (1, 2, 3)
+BUDGET = 25_000  # conflicts per solver run; unsolved runs count 2 * BUDGET (PAR-2)
+CPU_SECONDS = 2  # preprocessing CPU time allowed per instance (CPU time, not wall-clock)
+MAX_PROOF_BYTES = 20_000_000
+EXPERIMENTS = ("unsat_row_symmetric", "unsat_negation_symmetric", "satisfiable_symmetric")
+REGRESSION_LOG10 = math.log10(2.0)
+
+_INSTANCES: list[dict] = []
 
 
-EXPERIMENTS = {
-    "synthetic_php": ["php_5_4", "php_6_5"],
-    "negation_symmetric_cnf": ["complete_forbidden_10"],
-    "rule_ablation": [
-        "php_5_4",
-        "php_6_5",
-        "php_7_6",
-        "symmetric_choice_8",
-        "negation_pair",
-        "complete_forbidden_10",
-    ],
-    "unit_only_constraint": [
-        "php_5_4",
-        "php_6_5",
-        "php_7_6",
-        "symmetric_choice_8",
-        "negation_pair",
-        "complete_forbidden_10",
-    ],
-}
+def load_instances() -> list[dict]:
+    index = json.loads((INSTANCE_DIR / "index.json").read_text())
+    out = []
+    for item in index:
+        text = (INSTANCE_DIR / f"{item['name']}.cnf").read_text()
+        nvars, clauses = parse_dimacs(text)
+        out.append({**item, "nvars": nvars, "clauses": clauses, "cnf_text": text,
+                    "hints_text": (INSTANCE_DIR / f"{item['name']}.hints.json").read_text()})
+    return out
 
 
-def canonical_clause(clause: tuple[int, ...]) -> tuple[int, ...]:
-    return tuple(sorted(clause, key=lambda lit: (abs(lit), lit < 0)))
+def _solve(task: tuple[int, tuple[int, ...], int]) -> tuple[tuple, dict]:
+    idx, units, seed = task
+    inst = _INSTANCES[idx]
+    res = run_cdcl(inst["nvars"], inst["clauses"] + [(u,) for u in units], seed, BUDGET)
+    return task, res
 
 
-def added_clauses(
-    base_clauses: list[tuple[int, ...]], out_clauses: list[tuple[int, ...]]
-) -> Counter[tuple[int, ...]]:
-    base = Counter(canonical_clause(clause) for clause in base_clauses)
-    out = Counter(canonical_clause(clause) for clause in out_clauses)
-    return out - base
+def effort(res: dict) -> int:
+    return res["conflicts"] if res["status"] in ("SAT", "UNSAT") else 2 * BUDGET
 
 
-def structural_metrics(base_clauses: list[tuple[int, ...]], out_clauses: list[tuple[int, ...]]) -> dict:
-    added = added_clauses(base_clauses, out_clauses)
-    unit_count = 0
-    nonunit_count = 0
-    unit_literals: list[int] = []
-    for clause, count in added.items():
-        if len(clause) == 1:
-            unit_count += count
-            unit_literals.extend([clause[0]] * count)
-        else:
-            nonunit_count += count
+def _limit_child() -> None:
+    resource.setrlimit(resource.RLIMIT_CPU, (CPU_SECONDS + 1, CPU_SECONDS + 2))
+    try:
+        resource.setrlimit(resource.RLIMIT_AS, (8 << 30, 8 << 30))
+    except (ValueError, OSError):
+        pass
 
-    added_total = unit_count + nonunit_count
-    conflicting_vars = {abs(lit) for lit in unit_literals if -lit in unit_literals}
-    return {
-        "unit_clauses_added": unit_count,
-        "nonunit_clauses_added": nonunit_count,
-        "unit_clause_fraction": unit_count / added_total if added_total else 1.0,
-        "clause_overhead_ratio": added_total / len(base_clauses) if base_clauses else 0.0,
-        "conflicting_unit_variables": len(conflicting_vars),
+
+def available_cpus() -> int:
+    n = len(os.sched_getaffinity(0))
+    try:  # respect a cgroup v2 CPU quota when present
+        quota, period = Path("/sys/fs/cgroup/cpu.max").read_text().split()[:2]
+        if quota != "max":
+            n = min(n, max(1, int(int(quota) // int(period))))
+    except (OSError, ValueError):
+        pass
+    return max(1, n)
+
+
+def _children_cpu() -> float:
+    ru = resource.getrusage(resource.RUSAGE_CHILDREN)
+    return ru.ru_utime + ru.ru_stime
+
+
+def run_method(method_dir: Path, root: Path, log_dir: Path) -> tuple[list[dict] | None, str]:
+    """Run the preprocessor on every instance; return per-instance certified
+    results or (None, reason) on failure."""
+    exe = method_dir / "preprocess"
+    if not exe.is_file() or not os.access(exe, os.X_OK):
+        return None, "missing executable preprocess"
+    log_dir.mkdir(parents=True, exist_ok=True)
+    results = []
+    with open(log_dir / f"{method_dir.name}.log", "w") as log:
+        for inst in _INSTANCES:
+            with tempfile.TemporaryDirectory(prefix="symfix_") as td:
+                tdp = Path(td)
+                cnf, hints, proof = tdp / "instance.cnf", tdp / "hints.json", tdp / "proof.txt"
+                cnf.write_text(inst["cnf_text"])
+                hints.write_text(inst["hints_text"])
+                log.write(f"== {inst['name']}\n")
+                log.flush()
+                before = _children_cpu()
+                try:
+                    proc = subprocess.run([str(exe.resolve()), str(cnf), str(hints), str(proof)], cwd=root,
+                                          stdin=subprocess.DEVNULL, stdout=log, stderr=log, preexec_fn=_limit_child)
+                except OSError as exc:
+                    return None, f"{inst['name']}: cannot execute preprocess ({exc})"
+                cpu = _children_cpu() - before
+                if proc.returncode != 0:
+                    return None, f"{inst['name']}: preprocess exited with {proc.returncode}"
+                if cpu > CPU_SECONDS:
+                    return None, f"{inst['name']}: preprocessing used {cpu:.1f}s CPU (limit {CPU_SECONDS}s)"
+                if not proof.is_file():
+                    return None, f"{inst['name']}: no certificate written"
+                if proof.stat().st_size > MAX_PROOF_BYTES:
+                    return None, f"{inst['name']}: certificate too large"
+                try:
+                    text = proof.read_text()
+                    max_len = max(len(c) for c in inst["clauses"])
+                    units = check_proof(inst["nvars"], inst["clauses"], text,
+                                        max_steps=inst["nvars"] * (max_len + 1) + 16)
+                except (ProofError, UnicodeDecodeError, ValueError) as exc:
+                    return None, f"{inst['name']}: invalid certificate: {exc}"
+                lemmas = sum(1 for ln in text.splitlines() if ln.strip().startswith("a"))
+                results.append({"units": tuple(units), "lemmas": lemmas, "cpu": round(cpu, 3)})
+    return results, ""
+
+
+def experiment_metrics(exp: str, idxs: list[int], base: dict, meth: dict | None, cert: list[dict] | None) -> dict:
+    per_inst = []
+    solved = []
+    conflicts = []
+    for i in idxs:
+        sp = []
+        for s in SOLVER_SEEDS:
+            b = effort(base[(i, s)])
+            if meth is None:
+                m, ok = 2 * BUDGET, False
+            else:
+                r = meth[(i, s)]
+                m, ok = effort(r), r["status"] in ("SAT", "UNSAT")
+            sp.append(math.log10(1 + b) - math.log10(1 + m))
+            solved.append(1.0 if ok else 0.0)
+            conflicts.append(m)
+        per_inst.append(sum(sp) / len(sp))
+    nv = [_INSTANCES[i]["nvars"] for i in idxs]
+    out = {
+        "mean_log10_speedup": sum(per_inst) / len(per_inst),
+        "solved_fraction": sum(solved) / len(solved),
+        "certificate_valid": 0.0 if cert is None else 1.0,
+        "mean_conflicts": sum(conflicts) / len(conflicts),
+        "fixed_variable_fraction": 0.0 if cert is None else
+        sum(len(cert[i]["units"]) / n for i, n in zip(idxs, nv)) / len(idxs),
+        "proof_lemmas": 0.0 if cert is None else sum(cert[i]["lemmas"] for i in idxs) / len(idxs),
     }
-
-
-def score_method(method: str, run_dir: Path, manifest: dict, instances: list[str]) -> dict:
-    base_decisions = []
-    method_decisions = []
-    statuses = []
-    unit_counts = []
-    nonunit_counts = []
-    base_clause_counts = []
-    conflict_counts = []
-    propagation_solves = 0
-
-    for name in instances:
-        base_n, base_clauses = read_dimacs(manifest[name]["cnf"])
-        base = dpll_solve(base_clauses, base_n, decision_limit=500_000)
-
-        out_cnf = run_dir / method / f"{name}.cnf"
-        if not out_cnf.exists():
-            raise FileNotFoundError(f"Missing method output for {method}: {out_cnf}")
-        nvars, clauses = read_dimacs(out_cnf)
-        solved = dpll_solve(clauses, nvars, decision_limit=500_000)
-        structure = structural_metrics(base_clauses, clauses)
-        propagation_status, _, _, _ = unit_propagate(clauses)
-
-        base_decisions.append(base.decisions)
-        method_decisions.append(solved.decisions)
-        statuses.append(solved.status == manifest[name]["expected_status"])
-        unit_counts.append(structure["unit_clauses_added"])
-        nonunit_counts.append(structure["nonunit_clauses_added"])
-        base_clause_counts.append(len(base_clauses))
-        conflict_counts.append(structure["conflicting_unit_variables"])
-        if propagation_status == manifest[name]["expected_status"]:
-            propagation_solves += 1
-
-    total_base = sum(base_decisions)
-    total_method = sum(method_decisions)
-    total_units = sum(unit_counts)
-    total_nonunits = sum(nonunit_counts)
-    total_added = total_units + total_nonunits
-    total_base_clauses = sum(base_clause_counts)
-    return {
-        "search_decisions": total_method,
-        "baseline_search_decisions": total_base,
-        "decision_reduction_ratio": (total_base - total_method) / total_base if total_base else 0.0,
-        "status_accuracy": sum(statuses) / len(statuses),
-        "unit_clauses_added": total_units,
-        "nonunit_clauses_added": total_nonunits,
-        "unit_clause_fraction": total_units / total_added if total_added else 1.0,
-        "clause_overhead_ratio": total_added / total_base_clauses if total_base_clauses else 0.0,
-        "conflicting_unit_variables": sum(conflict_counts),
-        "propagation_solved_fraction": propagation_solves / len(instances),
-    }
+    if exp == "satisfiable_symmetric":
+        out["regression_fraction"] = (sum(1 for x in per_inst if x < -REGRESSION_LOG10) / len(per_inst)
+                                      if meth is not None else 1.0)
+    return out
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--manifest", default="data/benchmarks/manifest.json")
-    parser.add_argument("--run-dir", default="tmp/runs")
-    parser.add_argument("--methods", required=True)
-    parser.add_argument("--out", default="scoring/scores_train.json")
-    args = parser.parse_args()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run-dir", default="tmp/runs")
+    ap.add_argument("--out", default=f"scoring/scores_{SLICE}.json")
+    ap.add_argument("--workers", type=int, default=0)
+    args = ap.parse_args()
 
-    manifest = json.loads(Path(args.manifest).read_text())
-    methods = [method.strip() for method in args.methods.split(",") if method.strip()]
-    if not methods:
-        raise SystemExit("No methods were provided for train evaluation.")
-
+    root = Path.cwd().resolve()
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if out.exists():
+        out.unlink()  # never leave a stale or pre-placed score file behind
     run_dir = Path(args.run_dir)
-    scores = {"slice": "train", "experiments": {}}
-    for experiment, instances in EXPERIMENTS.items():
-        scores["experiments"][experiment] = {"results": {}}
-        for method in methods:
-            scores["experiments"][experiment]["results"][method] = score_method(
-                method, run_dir, manifest, instances
-            )
+    methods = sorted(d.name for d in run_dir.iterdir() if d.is_dir() and not d.name.startswith(".")) \
+        if run_dir.is_dir() else []
 
-    Path(args.out).write_text(json.dumps(scores, indent=2) + "\n")
+    global _INSTANCES
+    _INSTANCES = load_instances()
+    by_exp = {e: [i for i, it in enumerate(_INSTANCES) if it["experiment"] == e] for e in EXPERIMENTS}
+    workers = args.workers or available_cpus()
+    cache: dict[tuple, dict] = {}
+    pool = Pool(workers)
+
+    def solve_many(tasks: list[tuple]) -> None:
+        todo = [t for t in dict.fromkeys(tasks) if t not in cache]
+        for task, res in pool.imap_unordered(_solve, todo, chunksize=1):
+            cache[task] = res
+
+    base_tasks = [(i, (), s) for i in range(len(_INSTANCES)) for s in SOLVER_SEEDS]
+    print(f"[{SLICE}] {len(_INSTANCES)} instances, {len(methods)} methods, {workers} workers", flush=True)
+    solve_many(base_tasks)
+    base = {(i, s): cache[(i, (), s)] for i in range(len(_INSTANCES)) for s in SOLVER_SEEDS}
+    for (i, s), r in base.items():
+        if r["status"] not in ("UNKNOWN", _INSTANCES[i]["expected_status"]):
+            raise SystemExit(f"evaluator self-check failed on {_INSTANCES[i]['name']}: {r['status']}")
+
+    scores: dict = {"slice": SLICE, "budget_conflicts": BUDGET,
+                    "experiments": {e: {"results": {}} for e in EXPERIMENTS}, "_failures": {}}
+
+    def write() -> None:
+        tmp = out.with_suffix(".tmp")
+        tmp.write_text(json.dumps(scores, indent=2) + "\n")
+        tmp.replace(out)
+
+    for m in methods:  # worst values first, so an interrupted run never pays
+        for e in EXPERIMENTS:
+            scores["experiments"][e]["results"][m] = experiment_metrics(e, by_exp[e], base, None, None)
+        scores["_failures"][m] = "not evaluated"
+    write()
+
+    log_dir = root / "tmp" / "eval_logs" / SLICE
+    log_dir.mkdir(parents=True, exist_ok=True)
+    per_method: dict[str, list] = {}
+    for m in methods:
+        print(f"[{SLICE}] running {m}", flush=True)
+        cert, reason = run_method(run_dir / m, root, log_dir)
+        if cert is None:
+            scores["_failures"][m] = reason
+            print(f"[{SLICE}]   FAILED: {reason}", flush=True)
+            write()
+            continue
+        tasks = [(i, cert[i]["units"], s) for i in range(len(_INSTANCES)) for s in SOLVER_SEEDS]
+        solve_many(tasks)
+        meth = {(i, s): cache[(i, cert[i]["units"], s)] for i in range(len(_INSTANCES)) for s in SOLVER_SEEDS}
+        bad = [(i, s) for (i, s), r in meth.items()
+               if r["status"] not in ("UNKNOWN", _INSTANCES[i]["expected_status"])]
+        if bad:
+            i, s = bad[0]
+            scores["_failures"][m] = f"{_INSTANCES[i]['name']}: impossible solver result {meth[(i, s)]['status']}"
+            write()
+            continue
+        for e in EXPERIMENTS:
+            scores["experiments"][e]["results"][m] = experiment_metrics(e, by_exp[e], base, meth, cert)
+        per_method[m] = [{"efforts": [effort(meth[(i, s)]) for s in SOLVER_SEEDS],
+                          "units": len(cert[i]["units"]), "cpu_seconds": cert[i]["cpu"]}
+                         for i in range(len(_INSTANCES))]
+        del scores["_failures"][m]
+        write()
+        summary = {e: round(scores["experiments"][e]["results"][m]["mean_log10_speedup"], 3) for e in EXPERIMENTS}
+        print(f"[{SLICE}]   {summary}", flush=True)
+    pool.close()
+    pool.join()
+    if not scores["_failures"]:
+        del scores["_failures"]
+    write()
+    # Per-instance diagnostics (written only after every method has run).
+    details = {"seeds": list(SOLVER_SEEDS), "budget": BUDGET, "instances": [
+        {"name": it["name"], "experiment": it["experiment"],
+         "base": [effort(base[(i, s)]) for s in SOLVER_SEEDS],
+         "methods": {m: v[i] for m, v in per_method.items()}} for i, it in enumerate(_INSTANCES)]}
+    (log_dir / "details.json").write_text(json.dumps(details) + "\n")
 
 
 if __name__ == "__main__":
+    sys.setrecursionlimit(10000)
     main()

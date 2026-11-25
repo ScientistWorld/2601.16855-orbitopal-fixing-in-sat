@@ -1,21 +1,14 @@
 #!/bin/bash
-# Example job script submitted via the end-of-turn YAML block.
-#
-# This runs inside the compute container with:
-#   - Your workspace mounted at /home/user
-#   - GPU(s) available
-#   - No internet access
-#
-# Make sure all data, code, and dependencies are already in the
-# workspace or baked into the container before submitting.
-
-set -e
-
+# Job script (CPU only): reproduce the reference end to end, then run the
+# hardening audit (reference, variants and shortcuts through the hidden test).
+set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR/.."
-
-bash scripts/baseline.sh lex_leader
-bash scripts/method.sh
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
-python validate.py --compare
+echo "cpus: $(python3 -c 'import os; print(len(os.sched_getaffinity(0)))')"
+start=$(date +%s)
+bash scripts/reproduce.sh
+echo "reproduce took $(( $(date +%s) - start ))s"
+start=$(date +%s)
+bash redteam/hardening/run_all.sh
+echo "audit took $(( $(date +%s) - start ))s"
+python3 validate.py || true

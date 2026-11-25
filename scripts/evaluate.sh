@@ -1,39 +1,13 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
+# Standard evaluation: score every method registered under tmp/runs on the
+# public train slice and write scoring/scores.json. Uses only eval/ code.
 #
-# This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
+# A method is a directory tmp/runs/<name>/ holding an executable `preprocess`
+# (see briefing/evaluation.md for the certificate format).
 #
-# Design it so that anyone following the same output format can run
-# this script to evaluate their results.
-#
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
-#
-# Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
-#
-# Called from run.sh after training, or independently.
-
-set -e
-
+# Usage: bash scripts/evaluate.sh
+set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR/.."
-
-mkdir -p scoring
-
-METHODS="${1:-all_units,orbitopal_only,clausal_only,negation_only,lex_leader}"
-if [ "$METHODS" = "all_units,orbitopal_only,clausal_only,negation_only" ] && [ -d tmp/runs/lex_leader ]; then
-  METHODS="all_units,orbitopal_only,clausal_only,negation_only,lex_leader"
-fi
-
-python -m eval.evaluate_outputs \
-  --manifest data/benchmarks/manifest.json \
-  --run-dir tmp/runs \
-  --methods "$METHODS" \
-  --out scoring/scores.json
+mkdir -p scoring tmp/runs
+python3 -m eval.train.evaluate --run-dir tmp/runs --out scoring/scores.json
