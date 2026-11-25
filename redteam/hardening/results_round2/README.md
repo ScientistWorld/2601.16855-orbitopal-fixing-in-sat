@@ -1,0 +1,1 @@
+Round 2 (job 83d909cc-85f): 1 CPU-second cap, hard satisfiable set (planted 5-colourings n=105-115 deg 13.3, 4-colourings n=140-150), 3 seeds, regression_fraction ranked. Satisfiable experiment noise-dominated (many budget hits); superseded by results/.

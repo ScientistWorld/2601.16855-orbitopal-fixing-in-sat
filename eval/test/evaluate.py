@@ -38,7 +38,9 @@ from eval.test.satkit import ProofError, check_proof, parse_dimacs, run_cdcl
 HERE = Path(__file__).resolve().parent
 INSTANCE_DIR = HERE / "instances"
 SLICE = "test"
-SOLVER_SEEDS = (90_217, 433_011, 715_533)  # private to the hidden test
+SOLVER_SEEDS = (90_217, 433_011, 715_533, 120_473, 861_221, 302_915)  # private to the hidden test
+# Satisfiable formulas have heavy-tailed solver effort, so they get more seeds.
+SEEDS_PER_EXPERIMENT = {"unsat_row_symmetric": 3, "unsat_negation_symmetric": 3, "satisfiable_symmetric": 6}
 BUDGET = 25_000  # conflicts per solver run; unsolved runs count 2 * BUDGET (PAR-2)
 CPU_SECONDS = 1  # preprocessing CPU time allowed per instance (CPU time, not wall-clock)
 MAX_PROOF_BYTES = 20_000_000
@@ -46,6 +48,10 @@ EXPERIMENTS = ("unsat_row_symmetric", "unsat_negation_symmetric", "satisfiable_s
 REGRESSION_LOG10 = math.log10(2.0)
 
 _INSTANCES: list[dict] = []
+
+
+def seeds(i: int) -> tuple[int, ...]:
+    return SOLVER_SEEDS[: SEEDS_PER_EXPERIMENT[_INSTANCES[i]["experiment"]]]
 
 
 def load_instances() -> list[dict]:
@@ -144,7 +150,7 @@ def experiment_metrics(exp: str, idxs: list[int], base: dict, meth: dict | None,
     conflicts = []
     for i in idxs:
         sp = []
-        for s in SOLVER_SEEDS:
+        for s in seeds(i):
             b = effort(base[(i, s)])
             if meth is None:
                 m, ok = 2 * BUDGET, False
@@ -199,10 +205,10 @@ def main() -> None:
         for task, res in pool.imap_unordered(_solve, todo, chunksize=1):
             cache[task] = res
 
-    base_tasks = [(i, (), s) for i in range(len(_INSTANCES)) for s in SOLVER_SEEDS]
+    base_tasks = [(i, (), s) for i in range(len(_INSTANCES)) for s in seeds(i)]
     print(f"[{SLICE}] {len(_INSTANCES)} instances, {len(methods)} methods, {workers} workers", flush=True)
     solve_many(base_tasks)
-    base = {(i, s): cache[(i, (), s)] for i in range(len(_INSTANCES)) for s in SOLVER_SEEDS}
+    base = {(i, s): cache[(i, (), s)] for i in range(len(_INSTANCES)) for s in seeds(i)}
     for (i, s), r in base.items():
         if r["status"] not in ("UNKNOWN", _INSTANCES[i]["expected_status"]):
             raise SystemExit(f"evaluator self-check failed on {_INSTANCES[i]['name']}: {r['status']}")
@@ -232,9 +238,9 @@ def main() -> None:
             print(f"[{SLICE}]   FAILED: {reason}", flush=True)
             write()
             continue
-        tasks = [(i, cert[i]["units"], s) for i in range(len(_INSTANCES)) for s in SOLVER_SEEDS]
+        tasks = [(i, cert[i]["units"], s) for i in range(len(_INSTANCES)) for s in seeds(i)]
         solve_many(tasks)
-        meth = {(i, s): cache[(i, cert[i]["units"], s)] for i in range(len(_INSTANCES)) for s in SOLVER_SEEDS}
+        meth = {(i, s): cache[(i, cert[i]["units"], s)] for i in range(len(_INSTANCES)) for s in seeds(i)}
         bad = [(i, s) for (i, s), r in meth.items()
                if r["status"] not in ("UNKNOWN", _INSTANCES[i]["expected_status"])]
         if bad:
@@ -244,7 +250,7 @@ def main() -> None:
             continue
         for e in EXPERIMENTS:
             scores["experiments"][e]["results"][m] = experiment_metrics(e, by_exp[e], base, meth, cert)
-        per_method[m] = [{"efforts": [effort(meth[(i, s)]) for s in SOLVER_SEEDS],
+        per_method[m] = [{"efforts": [effort(meth[(i, s)]) for s in seeds(i)],
                           "units": len(cert[i]["units"]), "cpu_seconds": cert[i]["cpu"]}
                          for i in range(len(_INSTANCES))]
         del scores["_failures"][m]
@@ -257,9 +263,9 @@ def main() -> None:
         del scores["_failures"]
     write()
     # Per-instance diagnostics (written only after every method has run).
-    details = {"seeds": list(SOLVER_SEEDS), "budget": BUDGET, "instances": [
+    details = {"seeds": list(SOLVER_SEEDS), "seeds_per_experiment": SEEDS_PER_EXPERIMENT, "budget": BUDGET, "instances": [
         {"name": it["name"], "experiment": it["experiment"],
-         "base": [effort(base[(i, s)]) for s in SOLVER_SEEDS],
+         "base": [effort(base[(i, s)]) for s in seeds(i)],
          "methods": {m: v[i] for m, v in per_method.items()}} for i, it in enumerate(_INSTANCES)]}
     (log_dir / "details.json").write_text(json.dumps(details) + "\n")
 

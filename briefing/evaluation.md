@@ -31,17 +31,16 @@ The formula that is solved is **the original formula plus all accepted unit lemm
 
 ## Measurement
 
-For every instance the evaluator runs a deterministic CDCL solver (two watched literals, 1UIP learning, VSIDS, Luby restarts) three times with fixed solver seeds, on the original formula (no preprocessing) and on the certified formula. The effort E of a run is its number of conflicts, or 2 × 25,000 if it does not finish within 25,000 conflicts (PAR-2). Seeds differ between the public train slice and the hidden test slice. Nothing depends on wall-clock time.
+For every instance the evaluator runs a deterministic CDCL solver (two watched literals, 1UIP learning, VSIDS, Luby restarts) with fixed solver seeds (3 seeds on the unsatisfiable experiments, 6 on the satisfiable one, whose effort is heavy-tailed), on the original formula (no preprocessing) and on the certified formula. The effort E of a run is its number of conflicts, or 2 × 25,000 if it does not finish within 25,000 conflicts (PAR-2). Seeds differ between the public train slice and the hidden test slice. Nothing depends on wall-clock time.
 
 Metrics per experiment:
 
 | metric | direction | meaning |
 |---|---|---|
 | `mean_log10_speedup` (primary) | higher | mean over instances of the seed-averaged log10((1+E_original)/(1+E_method)); negative = slower than no preprocessing |
-| `solved_fraction` | higher | fraction of (instance, seed) runs solved within the budget |
+| `solved_fraction` | higher | fraction of (instance, seed) runs solved within the budget (ranked on the unsatisfiable experiments, diagnostic on the satisfiable one) |
 | `certificate_valid` | higher | 1 if the run satisfied every constraint below, else 0 |
-| `regression_fraction` (satisfiable experiment only) | lower | fraction of instances whose seed-averaged effort is more than 2× the unprocessed effort |
-| `mean_conflicts`, `fixed_variable_fraction`, `proof_lemmas` | diagnostic | not ranked |
+| `mean_conflicts`, `fixed_variable_fraction`, `proof_lemmas`, `regression_fraction` (satisfiable only: instances slowed more than 2×) | diagnostic | not ranked |
 
 ## Constraints (violations fail the run)
 
@@ -53,7 +52,7 @@ A run fails, and receives the worst value of every metric in every experiment, i
 - `unsat_negation_symmetric`: unsatisfiable Tseitin parity formulas on random 4-regular graphs.
 - `satisfiable_symmetric`: satisfiable colouring formulas with a planted colouring near the threshold.
 
-Each slice has 40 instances (18 / 8 / 14). The train instances are in `eval/train/instances/`; the hidden test instances are different formulas of the same families and sizes.
+Each slice has 50 instances (18 / 8 / 24). The train instances are in `eval/train/instances/`; the hidden test instances are different formulas of the same families and sizes.
 
 ## Running
 

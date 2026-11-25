@@ -4,11 +4,11 @@ from pathlib import Path
 
 EXPS = {
  "unsat_row_symmetric": dict(
-   weight=0.45,
+   weight=0.50,
    description=("Unsatisfiable formulas with row symmetry (pigeonhole formulas beyond the reach of the unprocessed solver, "
                 "and random 4/5-colouring formulas near the colourability threshold). Measures how much certified "
                 "unit-only preprocessing reduces CDCL search; the paper's main synthetic-suite claim (Table 1, Fig. 4/6)."),
-   notes=("Scaled: hidden generated instances (18 test / 18 train) and conflicts of a deterministic pure-Python CDCL "
+   notes=("Scaled: generated instances (18 per slice) and conflicts of a deterministic pure-Python CDCL "
           "solver under a 25k-conflict budget (PAR-2) instead of CaDiCaL wall-clock on the 137-formula synthetic suite.")),
  "unsat_negation_symmetric": dict(
    weight=0.20,
@@ -16,11 +16,13 @@ EXPS = {
                 "negation symmetry; the paper reports that negation fixing solves all Tseitin formulas of its synthetic suite."),
    notes="Scaled: 8 generated Tseitin formulas per slice (24-38 vertices); unprocessed CDCL mostly exhausts the budget."),
  "satisfiable_symmetric": dict(
-   weight=0.35,
+   weight=0.30,
    description=("Satisfiable colouring formulas with a planted colouring near the threshold. Constraint side of the paper's "
                 "claim: unit-only fixing should not slow solving of satisfiable formulas (Fig. 5 left: smaller regressions "
-                "than lex-leader). Speedups can be negative here."),
-   notes="Scaled: 14 planted 4/5-colouring formulas per slice; the paper measures regressions on the anniversary-track SAT formulas."),
+                "than lex-leader). Speedups can be negative here; only the symmetric speedup is ranked because "
+                "satisfiable-instance effort is heavy-tailed."),
+   notes=("Scaled: 24 planted 4/5-colouring formulas per slice, 6 solver seeds each; the paper measures regressions on "
+          "the anniversary-track satisfiable formulas.")),
 }
 METRICS = {
  "mean_log10_speedup": (True, 1.0, "Mean over instances of the seed-averaged log10((1+E_base)/(1+E_method)), E = CDCL conflicts on the original formula plus the certified units (PAR-2 when unsolved within the budget). Primary benefit metric; negative means slower than no preprocessing."),
@@ -30,12 +32,13 @@ METRICS = {
  "fixed_variable_fraction": (True, 0.0, "Mean fraction of variables fixed by certified unit clauses (diagnostic; the paper's #U column)."),
  "proof_lemmas": (False, 0.0, "Mean number of certificate lemma additions per instance (diagnostic; proof succinctness)."),
 }
-REGRESSION = (False, 0.5, "Fraction of satisfiable instances whose seed-averaged effort is more than 2x the unprocessed effort (constraint: regressions on satisfiable formulas).")
+REGRESSION = (False, 0.0, "Fraction of satisfiable instances whose seed-averaged effort is more than 2x the unprocessed effort (diagnostic: thresholding only slowdowns turns solver-luck noise into a penalty for any change, so it is not ranked).")
 
 ref = {"experiments": {}}
 for e, spec in EXPS.items():
     metrics = {m: {"higher_is_better": h, "coefficient": c, "description": d} for m, (h, c, d) in METRICS.items()}
     if e == "satisfiable_symmetric":
+        metrics["solved_fraction"]["coefficient"] = 0.0  # diagnostic here: budget hits on satisfiable formulas are luck
         h, c, d = REGRESSION
         metrics["regression_fraction"] = {"higher_is_better": h, "coefficient": c, "description": d}
     ref["experiments"][e] = {"description": spec["description"], "weight": spec["weight"],

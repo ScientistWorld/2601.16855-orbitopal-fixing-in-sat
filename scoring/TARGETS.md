@@ -14,8 +14,8 @@ Search reduction on unsatisfiable Tseitin formulas.
 
 ## Constraint: satisfiable_symmetric
 No slowdown on satisfiable formulas.
-- **Metric**: `mean_log10_speedup` (higher is better; negative = regression) and `regression_fraction` (lower is better); `certificate_valid`
-- **Reference**: slightly negative speedup (the reproduced method slows some satisfiable formulas)
+- **Metric**: `mean_log10_speedup` (higher is better; negative = regression); `certificate_valid`. `regression_fraction` and `solved_fraction` are reported as diagnostics.
+- **Reference**: see `scoring/reference.json`
 
 ## Constraint: certified unit-only output (all experiments)
 Every added clause must be certified (RUP or substitution redundancy with a witness of at most two constants); only unit lemmas reach the solved formula; preprocessing uses at most 1 CPU-second per formula. Any violation fails the run (`certificate_valid` = 0 and worst values everywhere).

@@ -2,7 +2,7 @@
   "experiments": {
     "unsat_row_symmetric": {
       "description": "Unsatisfiable formulas with row symmetry (pigeonhole formulas beyond the reach of the unprocessed solver, and random 4/5-colouring formulas near the colourability threshold). Measures how much certified unit-only preprocessing reduces CDCL search; the paper's main synthetic-suite claim (Table 1, Fig. 4/6).",
-      "weight": 0.45,
+      "weight": 0.5,
       "primary_metric": "mean_log10_speedup",
       "metrics": {
         "mean_log10_speedup": {
@@ -42,7 +42,7 @@
           "mean_log10_speedup": 0.0
         }
       },
-      "notes": "Scaled: hidden generated instances (18 test / 18 train) and conflicts of a deterministic pure-Python CDCL solver under a 25k-conflict budget (PAR-2) instead of CaDiCaL wall-clock on the 137-formula synthetic suite."
+      "notes": "Scaled: generated instances (18 per slice) and conflicts of a deterministic pure-Python CDCL solver under a 25k-conflict budget (PAR-2) instead of CaDiCaL wall-clock on the 137-formula synthetic suite."
     },
     "unsat_negation_symmetric": {
       "description": "Unsatisfiable Tseitin parity formulas on random 4-regular graphs. Measures search reduction from negation symmetry; the paper reports that negation fixing solves all Tseitin formulas of its synthetic suite.",
@@ -89,8 +89,8 @@
       "notes": "Scaled: 8 generated Tseitin formulas per slice (24-38 vertices); unprocessed CDCL mostly exhausts the budget."
     },
     "satisfiable_symmetric": {
-      "description": "Satisfiable colouring formulas with a planted colouring near the threshold. Constraint side of the paper's claim: unit-only fixing should not slow solving of satisfiable formulas (Fig. 5 left: smaller regressions than lex-leader). Speedups can be negative here.",
-      "weight": 0.35,
+      "description": "Satisfiable colouring formulas with a planted colouring near the threshold. Constraint side of the paper's claim: unit-only fixing should not slow solving of satisfiable formulas (Fig. 5 left: smaller regressions than lex-leader). Speedups can be negative here; only the symmetric speedup is ranked because satisfiable-instance effort is heavy-tailed.",
+      "weight": 0.3,
       "primary_metric": "mean_log10_speedup",
       "metrics": {
         "mean_log10_speedup": {
@@ -100,7 +100,7 @@
         },
         "solved_fraction": {
           "higher_is_better": true,
-          "coefficient": 0.5,
+          "coefficient": 0.0,
           "description": "Fraction of (instance, solver seed) runs solved within the conflict budget."
         },
         "certificate_valid": {
@@ -125,8 +125,8 @@
         },
         "regression_fraction": {
           "higher_is_better": false,
-          "coefficient": 0.5,
-          "description": "Fraction of satisfiable instances whose seed-averaged effort is more than 2x the unprocessed effort (constraint: regressions on satisfiable formulas)."
+          "coefficient": 0.0,
+          "description": "Fraction of satisfiable instances whose seed-averaged effort is more than 2x the unprocessed effort (diagnostic: thresholding only slowdowns turns solver-luck noise into a penalty for any change, so it is not ranked)."
         }
       },
       "results": {
@@ -135,7 +135,7 @@
           "mean_log10_speedup": 0.0
         }
       },
-      "notes": "Scaled: 14 planted 4/5-colouring formulas per slice; the paper measures regressions on the anniversary-track SAT formulas."
+      "notes": "Scaled: 24 planted 4/5-colouring formulas per slice, 6 solver seeds each; the paper measures regressions on the anniversary-track satisfiable formulas."
     }
   },
   "_results_note": "experiments.*.results hold this gym's reference runs on the hidden test slice (scripts/reproduce.sh), not paper numbers: the paper reports CaDiCaL wall-clock seconds on full benchmark suites, which are not on this gym's scale. The paper's own numbers are kept unchanged under _paper_reported.",

@@ -22,7 +22,7 @@ OUT = HERE / "instances"
 MASTER_SEED = 7_340_219  # private to the hidden test
 UNSAT_DEGREE = 13.6  # 5 colours
 UNSAT_DEGREE_K4 = 8.7
-SAT_DEGREE = 13.3  # 5 colours
+SAT_DEGREE = 13.0  # 5 colours
 SAT_DEGREE_K4 = 8.5
 
 
@@ -101,7 +101,7 @@ def build() -> list[dict]:
         items.append((f"tseitin_unsat_{idx + 1:02d}", "unsat_negation_symmetric", "UNSAT", (nv, cl, h)))
 
     # E3: satisfiable symmetric formulas (planted colourings near the threshold)
-    for k, count, base_n, span, deg in [(5, 8, 105, 11, SAT_DEGREE), (4, 6, 140, 11, SAT_DEGREE_K4)]:
+    for k, count, base_n, span, deg in [(5, 8, 88, 9, SAT_DEGREE), (4, 16, 140, 13, SAT_DEGREE_K4)]:
         for idx in range(count):
             n = base_n + (idx * 3) % span
             g_rng = random.Random(rng.randrange(1 << 30))
