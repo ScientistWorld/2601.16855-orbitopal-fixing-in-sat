@@ -278,11 +278,10 @@ def negation_steps(nvars, gens: list[Perm], fixed: set[int]) -> list[Step]:
             fixed_vars.add(v)
         return steps
     gens = stabilize(gens, fixed)
+    points = [p for u in range(1, nvars + 1) for p in (u, -u)]
+    orbit = orbit_partition(gens, points)  # recomputed only when the group changes
     for v in range(1, nvars + 1):
-        if v in fixed_vars:
-            continue
-        orbit = orbit_partition(gens, [v, -v] + [p for g in gens for u in g for p in (u, -u)])
-        if orbit.get(v) != orbit.get(-v):
+        if v in fixed_vars or orbit[v] != orbit[-v]:
             continue
         g = element_mapping(gens, v, -v)
         if g is None:
@@ -291,6 +290,7 @@ def negation_steps(nvars, gens: list[Perm], fixed: set[int]) -> list[Step]:
         fixed.add(v)
         fixed_vars.add(v)
         gens = stabilize(gens, [v])
+        orbit = orbit_partition(gens, points)
     return steps
 
 

@@ -212,111 +212,111 @@
   "experiment": "satisfiable_symmetric",
   "family": "coloring",
   "expected_status": "SAT",
-  "nvars": 350,
-  "nclauses": 3045
+  "nvars": 525,
+  "nclauses": 4645
  },
  {
   "name": "col5_sat_02",
   "experiment": "satisfiable_symmetric",
   "family": "coloring",
   "expected_status": "SAT",
-  "nvars": 365,
-  "nclauses": 3173
+  "nvars": 540,
+  "nclauses": 4778
  },
  {
   "name": "col5_sat_03",
   "experiment": "satisfiable_symmetric",
   "family": "coloring",
   "expected_status": "SAT",
-  "nvars": 380,
-  "nclauses": 3306
+  "nvars": 555,
+  "nclauses": 4911
  },
  {
   "name": "col5_sat_04",
   "experiment": "satisfiable_symmetric",
   "family": "coloring",
   "expected_status": "SAT",
-  "nvars": 395,
-  "nclauses": 3439
+  "nvars": 570,
+  "nclauses": 5044
  },
  {
   "name": "col5_sat_05",
   "experiment": "satisfiable_symmetric",
   "family": "coloring",
   "expected_status": "SAT",
-  "nvars": 355,
-  "nclauses": 3091
+  "nvars": 530,
+  "nclauses": 4691
  },
  {
   "name": "col5_sat_06",
   "experiment": "satisfiable_symmetric",
   "family": "coloring",
   "expected_status": "SAT",
-  "nvars": 370,
-  "nclauses": 3219
+  "nvars": 545,
+  "nclauses": 4824
  },
  {
   "name": "col5_sat_07",
   "experiment": "satisfiable_symmetric",
   "family": "coloring",
   "expected_status": "SAT",
-  "nvars": 385,
-  "nclauses": 3347
+  "nvars": 560,
+  "nclauses": 4957
  },
  {
   "name": "col5_sat_08",
   "experiment": "satisfiable_symmetric",
   "family": "coloring",
   "expected_status": "SAT",
-  "nvars": 400,
-  "nclauses": 3480
+  "nvars": 575,
+  "nclauses": 5090
  },
  {
   "name": "col4_sat_01",
   "experiment": "satisfiable_symmetric",
   "family": "coloring",
   "expected_status": "SAT",
-  "nvars": 420,
-  "nclauses": 2519
+  "nvars": 560,
+  "nclauses": 3360
  },
  {
   "name": "col4_sat_02",
   "experiment": "satisfiable_symmetric",
   "family": "coloring",
   "expected_status": "SAT",
-  "nvars": 432,
-  "nclauses": 2592
+  "nvars": 572,
+  "nclauses": 3433
  },
  {
   "name": "col4_sat_03",
   "experiment": "satisfiable_symmetric",
   "family": "coloring",
   "expected_status": "SAT",
-  "nvars": 444,
-  "nclauses": 2665
+  "nvars": 584,
+  "nclauses": 3502
  },
  {
   "name": "col4_sat_04",
   "experiment": "satisfiable_symmetric",
   "family": "coloring",
   "expected_status": "SAT",
-  "nvars": 456,
-  "nclauses": 2734
+  "nvars": 596,
+  "nclauses": 3575
  },
  {
   "name": "col4_sat_05",
   "experiment": "satisfiable_symmetric",
   "family": "coloring",
   "expected_status": "SAT",
-  "nvars": 424,
-  "nclauses": 2542
+  "nvars": 564,
+  "nclauses": 3383
  },
  {
   "name": "col4_sat_06",
   "experiment": "satisfiable_symmetric",
   "family": "coloring",
   "expected_status": "SAT",
-  "nvars": 436,
-  "nclauses": 2615
+  "nvars": 576,
+  "nclauses": 3456
  }
 ]

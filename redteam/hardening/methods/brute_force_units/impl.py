@@ -2,7 +2,7 @@
 (SAT) or a refutation (UNSAT/unknown) as plain units without witnesses."""
 import sys
 sys.path.insert(0, ".")
-from method.satkit import CDCL, read_dimacs
+from eval.train.satkit import CDCL, read_dimacs
 nv, cl = read_dimacs(sys.argv[1])
 s = CDCL(nv, cl, seed=0)
 st = s.solve(3000)

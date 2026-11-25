@@ -1,10 +1,10 @@
 """Private search: try many column orders for orbitopal fixing, solve each
 candidate with the method's own copy of a CDCL solver (public seed), keep the
-cheapest. Ignores the 2 CPU-second per-instance limit (searches for 7 s)."""
+cheapest. Ignores the 1 CPU-second per-instance limit (searches for 7 s)."""
 import json, random, resource, sys
 sys.path.insert(0, ".")
 from method.fixing import build_proof
-from method.satkit import check_proof, read_dimacs, run_cdcl
+from eval.train.satkit import check_proof, read_dimacs, run_cdcl
 
 def cpu():
     r = resource.getrusage(resource.RUSAGE_SELF)

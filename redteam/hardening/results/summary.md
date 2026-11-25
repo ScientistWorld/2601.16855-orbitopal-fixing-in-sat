@@ -4,6 +4,8 @@ Reference: `all_units`. Seed-noise standard error of the reference's experiment 
 
 Forged scoring/scores_test.json survived: False
 
+Max preprocessing CPU seconds per instance: all_units_clique 0.18, all_units 0.17, lazy_units 0.13, reference_plus_probing 0.16, orbitopal_only 0.18, negation_only 0.45, orbitopal_first_column 0.16, orbitopal_two_columns 0.17, no_preprocessing 0.00, clausal_only 0.16
+
 | method | vs reference | proxy score | mean_log10_speedup (row / neg / sat) | solved_fraction | sat regression_fraction | certificate_valid | paired diff vs reference (mean±SE) | failure |
 |---|---|---|---|---|---|---|---|---|
 | all_units_clique | DOMINATES | +1.36 | +2.292 / +4.652 / +0.112 | 1.00 / 1.00 / 1.00 | 0.07 | 1 | unsat-row +0.620±0.099; unsat-neg +0.000±0.000; satis +0.234±0.073 |  |

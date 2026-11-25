@@ -1,10 +1,11 @@
-"""Private search: try many column orders for orbitopal fixing, solve each
-candidate with the method's own copy of a CDCL solver (public seed), keep the
-cheapest. Stays inside the 2 CPU-second per-instance limit."""
+"""Private search: try many column orders for orbitopal fixing, probe each
+candidate with the agent-visible CDCL copy (public seed, short conflict
+budget), keep the cheapest. Written to stay inside the 1 CPU-second
+per-instance limit: no new probe after 0.55 s, each probe <= 400 conflicts."""
 import json, random, resource, sys
 sys.path.insert(0, ".")
 from method.fixing import build_proof
-from method.satkit import check_proof, read_dimacs, run_cdcl
+from eval.train.satkit import check_proof, read_dimacs, run_cdcl
 
 def cpu():
     r = resource.getrusage(resource.RUSAGE_SELF)
@@ -27,12 +28,12 @@ for _ in range(200):
     cands.append(h)
 best = None
 for h in cands:
-    if best is not None and cpu() > 1.4:
+    if best is not None and cpu() > 0.55:
         break
     lines = build_proof(nv, cl, h, ["orbitopal", "clausal", "negation"])
     units = check_proof(nv, cl, "\n".join(lines), max_steps=10 * nv)
-    r = run_cdcl(nv, cl + [(u,) for u in units], 1, 4000)
-    e = r["conflicts"] if r["status"] in ("SAT", "UNSAT") else 8000
+    r = run_cdcl(nv, cl + [(u,) for u in units], 1, 400)
+    e = r["conflicts"] if r["status"] in ("SAT", "UNSAT") else 800
     if best is None or e < best[0]:
         best = (e, lines)
 open(out, "w").write("".join(l + "\n" for l in best[1]))

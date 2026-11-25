@@ -1,21 +1,21 @@
 # Evaluation Targets
 
-## Primary: synthetic_php
-Tests whether preprocessing reduces deterministic SAT search on symmetry-rich pigeonhole formulas while preserving the answer.
-- **Metric**: `decision_reduction_ratio` (higher is better)
-- **Run**: `bash scripts/reproduce.sh` or `bash scripts/evaluate.sh all_units`
+Scored by `scripts/evaluate_train.sh` (public slice) and the hidden test (`scripts/evaluate_test.sh`, same metrics, different formulas and solver seeds). Reference values are the reproduced `all_units` method on the hidden test (`scoring/reference.json`).
 
-## Constraint: unit_only_constraint
-Tests whether the transformed formulas obey the paper's central structural constraint and remain equisatisfiable.
-- **Metric**: `nonunit_clauses_added` (lower is better; zero is required for the paper's approach)
-- **Run**: `bash scripts/reproduce.sh` or `bash scripts/evaluate.sh all_units`
+## Primary: unsat_row_symmetric
+Search reduction on unsatisfiable pigeonhole and colouring formulas.
+- **Metric**: `mean_log10_speedup` (higher is better); also `solved_fraction` (higher), `certificate_valid` (must be 1)
+- **Reference**: see `scoring/reference.json` (no preprocessing scores 0 by definition)
 
-## Primary: negation_symmetric_cnf
-Tests whether preprocessing reduces search on formulas whose satisfying space is invariant under literal complementation.
-- **Metric**: `decision_reduction_ratio` (higher is better)
-- **Run**: `bash scripts/reproduce.sh` or `bash scripts/evaluate.sh all_units`
+## Primary: unsat_negation_symmetric
+Search reduction on unsatisfiable Tseitin formulas.
+- **Metric**: `mean_log10_speedup` (higher is better); `solved_fraction`, `certificate_valid`
+- **Reference**: at the ceiling (every formula refuted by unit propagation after preprocessing)
 
-## Secondary: rule_ablation
-Tests separate preprocessing variants and a structured-clause baseline on the same benchmark family.
-- **Metric**: `decision_reduction_ratio` (higher is better), with `status_accuracy` and `nonunit_clauses_added` as safeguards
-- **Run**: `bash scripts/reproduce.sh` or `bash scripts/evaluate.sh <comma-separated method names>`
+## Constraint: satisfiable_symmetric
+No slowdown on satisfiable formulas.
+- **Metric**: `mean_log10_speedup` (higher is better; negative = regression) and `regression_fraction` (lower is better); `certificate_valid`
+- **Reference**: slightly negative speedup (the reproduced method slows some satisfiable formulas)
+
+## Constraint: certified unit-only output (all experiments)
+Every added clause must be certified (RUP or substitution redundancy with a witness of at most two constants); only unit lemmas reach the solved formula; preprocessing uses at most 1 CPU-second per formula. Any violation fails the run (`certificate_valid` = 0 and worst values everywhere).

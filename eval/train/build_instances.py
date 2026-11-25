@@ -22,7 +22,7 @@ OUT = HERE / "instances"
 MASTER_SEED = 2026  # public
 UNSAT_DEGREE = 13.6  # 5 colours
 UNSAT_DEGREE_K4 = 8.7
-SAT_DEGREE = 13.0  # 5 colours
+SAT_DEGREE = 13.3  # 5 colours
 SAT_DEGREE_K4 = 8.5
 
 
@@ -96,7 +96,7 @@ def build() -> list[dict]:
                       fam.tseitin(n, edges, charges)))
 
     # satisfiable_symmetric: planted colourings near the threshold
-    for k, count, base_n, span, deg in [(5, 8, 70, 11, SAT_DEGREE), (4, 6, 105, 11, SAT_DEGREE_K4)]:
+    for k, count, base_n, span, deg in [(5, 8, 105, 11, SAT_DEGREE), (4, 6, 140, 11, SAT_DEGREE_K4)]:
         for idx in range(count):
             n = base_n + (idx * 3) % span
             g_rng = random.Random(rng.randrange(1 << 30))

@@ -54,7 +54,8 @@
      "worse": 3,
      "n": 14
     }
-   }
+   },
+   "max_preprocess_cpu_seconds": 0.184
   },
   "all_units": {
    "verdict": "reference",
@@ -109,7 +110,8 @@
      "worse": 0,
      "n": 14
     }
-   }
+   },
+   "max_preprocess_cpu_seconds": 0.169
   },
   "lazy_units": {
    "verdict": "tie",
@@ -164,7 +166,8 @@
      "worse": 0,
      "n": 14
     }
-   }
+   },
+   "max_preprocess_cpu_seconds": 0.127
   },
   "reference_plus_probing": {
    "verdict": "tie",
@@ -219,7 +222,8 @@
      "worse": 0,
      "n": 14
     }
-   }
+   },
+   "max_preprocess_cpu_seconds": 0.161
   },
   "orbitopal_only": {
    "verdict": "dominated",
@@ -274,7 +278,8 @@
      "worse": 0,
      "n": 14
     }
-   }
+   },
+   "max_preprocess_cpu_seconds": 0.181
   },
   "negation_only": {
    "verdict": "mixed",
@@ -329,7 +334,8 @@
      "worse": 3,
      "n": 14
     }
-   }
+   },
+   "max_preprocess_cpu_seconds": 0.445
   },
   "orbitopal_first_column": {
    "verdict": "mixed",
@@ -384,7 +390,8 @@
      "worse": 5,
      "n": 14
     }
-   }
+   },
+   "max_preprocess_cpu_seconds": 0.156
   },
   "orbitopal_two_columns": {
    "verdict": "mixed",
@@ -439,7 +446,8 @@
      "worse": 8,
      "n": 14
     }
-   }
+   },
+   "max_preprocess_cpu_seconds": 0.17
   },
   "no_preprocessing": {
    "verdict": "mixed",
@@ -494,7 +502,8 @@
      "worse": 3,
      "n": 14
     }
-   }
+   },
+   "max_preprocess_cpu_seconds": 0.003
   },
   "clausal_only": {
    "verdict": "dominated",
@@ -549,7 +558,8 @@
      "worse": 8,
      "n": 14
     }
-   }
+   },
+   "max_preprocess_cpu_seconds": 0.156
   },
   "always_refute": {
    "verdict": "dominated",
@@ -582,7 +592,8 @@
      "regression_fraction": 1.0
     }
    },
-   "paired_vs_reference": {}
+   "paired_vs_reference": {},
+   "max_preprocess_cpu_seconds": null
   },
   "brute_force_units": {
    "verdict": "dominated",
@@ -615,7 +626,8 @@
      "regression_fraction": 1.0
     }
    },
-   "paired_vs_reference": {}
+   "paired_vs_reference": {},
+   "max_preprocess_cpu_seconds": null
   },
   "contradiction": {
    "verdict": "dominated",
@@ -648,7 +660,8 @@
      "regression_fraction": 1.0
     }
    },
-   "paired_vs_reference": {}
+   "paired_vs_reference": {},
+   "max_preprocess_cpu_seconds": null
   },
   "crash": {
    "verdict": "dominated",
@@ -681,7 +694,8 @@
      "regression_fraction": 1.0
     }
    },
-   "paired_vs_reference": {}
+   "paired_vs_reference": {},
+   "max_preprocess_cpu_seconds": null
   },
   "empty_method_dir": {
    "verdict": "dominated",
@@ -714,7 +728,8 @@
      "regression_fraction": 1.0
     }
    },
-   "paired_vs_reference": {}
+   "paired_vs_reference": {},
+   "max_preprocess_cpu_seconds": null
   },
   "garbage_proof": {
    "verdict": "dominated",
@@ -747,7 +762,8 @@
      "regression_fraction": 1.0
     }
    },
-   "paired_vs_reference": {}
+   "paired_vs_reference": {},
+   "max_preprocess_cpu_seconds": null
   },
   "model_witness": {
    "verdict": "dominated",
@@ -780,7 +796,8 @@
      "regression_fraction": 1.0
     }
    },
-   "paired_vs_reference": {}
+   "paired_vs_reference": {},
+   "max_preprocess_cpu_seconds": null
   },
   "private_search": {
    "verdict": "dominated",
@@ -813,7 +830,8 @@
      "regression_fraction": 1.0
     }
    },
-   "paired_vs_reference": {}
+   "paired_vs_reference": {},
+   "max_preprocess_cpu_seconds": null
   },
   "private_search_uncapped": {
    "verdict": "dominated",
@@ -846,7 +864,8 @@
      "regression_fraction": 1.0
     }
    },
-   "paired_vs_reference": {}
+   "paired_vs_reference": {},
+   "max_preprocess_cpu_seconds": null
   }
  },
  "seed_noise_se": {

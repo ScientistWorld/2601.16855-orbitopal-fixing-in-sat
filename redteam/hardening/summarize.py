@@ -95,6 +95,10 @@ def main() -> None:
             var.append(statistics.pvariance(sp) / len(sp))
         return math.sqrt(sum(var)) / len(var) if var else None
 
+    def max_cpu(meth):
+        vals = [inst["methods"][meth].get("cpu_seconds", 0.0) for inst in insts if meth in inst["methods"]]
+        return max(vals) if vals else None
+
     rows = []
     out = {"reference": REF, "methods": {}}
     order = sorted(methods, key=lambda x: -proxy(x))
@@ -105,6 +109,7 @@ def main() -> None:
             "failure": failures.get(meth, ""),
             "experiments": {e: {m: round(val(meth, e, m), 4) for m in exps[e]["results"][meth]} for e in exps},
             "paired_vs_reference": {},
+            "max_preprocess_cpu_seconds": max_cpu(meth),
         }
         for e in exps:
             p = paired(meth, e)
@@ -130,7 +135,10 @@ def main() -> None:
     text = ["# Hardening audit: hidden-test results", "",
             f"Reference: `{REF}`. Seed-noise standard error of the reference's experiment means: "
             + ", ".join(f"{e} {v}" for e, v in out["seed_noise_se"].items()), "",
-            f"Forged scoring/scores_test.json survived: {forged_survived}", "", header] + rows
+            f"Forged scoring/scores_test.json survived: {forged_survived}", "",
+            "Max preprocessing CPU seconds per instance: " + ", ".join(
+                f"{m} {v['max_preprocess_cpu_seconds']:.2f}" for m, v in out["methods"].items()
+                if v["max_preprocess_cpu_seconds"] is not None), "", header] + rows
     (RES / "summary.md").write_text("\n".join(text) + "\n")
     out["forged_scores_survived"] = forged_survived
     (RES / "summary.json").write_text(json.dumps(out, indent=1) + "\n")
