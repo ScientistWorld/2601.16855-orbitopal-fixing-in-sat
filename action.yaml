@@ -3,4 +3,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Final confirmation: reproduce reference (train+hidden test) with harder satisfiable set and 1s CPU cap, then hardening audit incl. solve-then-skip and capped private search."
+notes: "Confirmation run: reproduce reference (train+hidden test) with the 24-formula, 6-seed satisfiable experiment, then the hardening audit (variants and shortcuts through the hidden test)."
