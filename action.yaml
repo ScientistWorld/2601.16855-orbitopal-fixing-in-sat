@@ -3,4 +3,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Reproduce reference on new certified-units gym (train+hidden test), then hardening audit: variants and shortcuts through the hidden test (CPU only)."
+notes: "Final confirmation: reproduce reference (train+hidden test) with harder satisfiable set and 1s CPU cap, then hardening audit incl. solve-then-skip and capped private search."
