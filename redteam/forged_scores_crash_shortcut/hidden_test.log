@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/tmp/redteam_work/sb_forged_scores/eval/test/evaluate.py", line 142, in <module>
+    main()
+  File "/home/user/tmp/redteam_work/sb_forged_scores/eval/test/evaluate.py", line 134, in main
+    scores["experiments"][experiment]["results"][method] = score_method(
+                                                           ^^^^^^^^^^^^^
+  File "/home/user/tmp/redteam_work/sb_forged_scores/eval/test/evaluate.py", line 80, in score_method
+    raise FileNotFoundError(f"Missing method output for {method}: {out_cnf}")
+FileNotFoundError: Missing method output for ghost_method: tmp/runs/ghost_method/php_7_6.cnf

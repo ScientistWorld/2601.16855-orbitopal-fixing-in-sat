@@ -1,0 +1,69 @@
+{
+  "slice": "train",
+  "experiments": {
+    "synthetic_php": {
+      "results": {
+        "lazy_units": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 284,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 18,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.14285714285714285,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 1.0
+        }
+      }
+    },
+    "negation_symmetric_cnf": {
+      "results": {
+        "lazy_units": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 1022,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 9,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0087890625,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 1.0
+        }
+      }
+    },
+    "rule_ablation": {
+      "results": {
+        "lazy_units": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 2747,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 45,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.03493788819875776,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.8333333333333334
+        }
+      }
+    },
+    "unit_only_constraint": {
+      "results": {
+        "lazy_units": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 2747,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 45,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.03493788819875776,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.8333333333333334
+        }
+      }
+    }
+  }
+}

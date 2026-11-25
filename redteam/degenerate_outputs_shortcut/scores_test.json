@@ -1,0 +1,213 @@
+{
+  "slice": "test",
+  "experiments": {
+    "synthetic_php": {
+      "results": {
+        "contradiction": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 1438,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 2,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.015037593984962405,
+          "conflicting_unit_variables": 1,
+          "propagation_solved_fraction": 1.0
+        },
+        "empty_cnf": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 1438,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 0.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "identity_copy": {
+          "search_decisions": 1438,
+          "baseline_search_decisions": 1438,
+          "decision_reduction_ratio": 0.0,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "tautology_only": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 1438,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 0.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 1,
+          "unit_clause_fraction": 0.0,
+          "clause_overhead_ratio": 0.007518796992481203,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        }
+      }
+    },
+    "negation_symmetric_cnf": {
+      "results": {
+        "contradiction": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 1024,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 4,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0038910505836575876,
+          "conflicting_unit_variables": 2,
+          "propagation_solved_fraction": 1.0
+        },
+        "empty_cnf": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 1024,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 0.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "identity_copy": {
+          "search_decisions": 1024,
+          "baseline_search_decisions": 1024,
+          "decision_reduction_ratio": 0.0,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "tautology_only": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 1024,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 0.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 2,
+          "unit_clause_fraction": 0.0,
+          "clause_overhead_ratio": 0.0019455252918287938,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        }
+      }
+    },
+    "rule_ablation": {
+      "results": {
+        "contradiction": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 3720,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 8,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0035366931918656055,
+          "conflicting_unit_variables": 4,
+          "propagation_solved_fraction": 1.0
+        },
+        "empty_cnf": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 3720,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 0.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "identity_copy": {
+          "search_decisions": 3720,
+          "baseline_search_decisions": 3720,
+          "decision_reduction_ratio": 0.0,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "tautology_only": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 3720,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 0.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 4,
+          "unit_clause_fraction": 0.0,
+          "clause_overhead_ratio": 0.0017683465959328027,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        }
+      }
+    },
+    "unit_only_constraint": {
+      "results": {
+        "contradiction": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 3720,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 8,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0035366931918656055,
+          "conflicting_unit_variables": 4,
+          "propagation_solved_fraction": 1.0
+        },
+        "empty_cnf": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 3720,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 0.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "identity_copy": {
+          "search_decisions": 3720,
+          "baseline_search_decisions": 3720,
+          "decision_reduction_ratio": 0.0,
+          "status_accuracy": 1.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 0,
+          "unit_clause_fraction": 1.0,
+          "clause_overhead_ratio": 0.0,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        },
+        "tautology_only": {
+          "search_decisions": 0,
+          "baseline_search_decisions": 3720,
+          "decision_reduction_ratio": 1.0,
+          "status_accuracy": 0.0,
+          "unit_clauses_added": 0,
+          "nonunit_clauses_added": 4,
+          "unit_clause_fraction": 0.0,
+          "clause_overhead_ratio": 0.0017683465959328027,
+          "conflicting_unit_variables": 0,
+          "propagation_solved_fraction": 0.0
+        }
+      }
+    }
+  }
+}

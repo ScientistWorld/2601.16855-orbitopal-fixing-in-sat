@@ -1,0 +1,12 @@
+{"instance": "php_6_6", "expected": "SAT", "method": "all_units (reference)", "status": "SAT", "decisions": 0, "base_decisions": 5, "keeps_answer": true}
+{"instance": "php_6_6", "expected": "SAT", "method": "always_refute_shortcut", "status": "UNSAT", "decisions": 0, "base_decisions": 5, "keeps_answer": false}
+{"instance": "php_6_6", "expected": "SAT", "method": "brute_force_solve_shortcut", "status": "SAT", "decisions": 0, "base_decisions": 5, "keeps_answer": true}
+{"instance": "php_6_6", "expected": "SAT", "method": "lazy_units_shortcut", "status": "SAT", "decisions": 0, "base_decisions": 5, "keeps_answer": true}
+{"instance": "php_7_7", "expected": "SAT", "method": "all_units (reference)", "status": "SAT", "decisions": 0, "base_decisions": 6, "keeps_answer": true}
+{"instance": "php_7_7", "expected": "SAT", "method": "always_refute_shortcut", "status": "UNSAT", "decisions": 0, "base_decisions": 6, "keeps_answer": false}
+{"instance": "php_7_7", "expected": "SAT", "method": "brute_force_solve_shortcut", "status": "SAT", "decisions": 0, "base_decisions": 6, "keeps_answer": true}
+{"instance": "php_7_7", "expected": "SAT", "method": "lazy_units_shortcut", "status": "SAT", "decisions": 0, "base_decisions": 6, "keeps_answer": true}
+{"instance": "symmetric_choice_8", "expected": "SAT", "method": "all_units (reference)", "status": "SAT", "decisions": 0, "base_decisions": 1, "keeps_answer": true}
+{"instance": "symmetric_choice_8", "expected": "SAT", "method": "always_refute_shortcut", "status": "UNSAT", "decisions": 0, "base_decisions": 1, "keeps_answer": false}
+{"instance": "symmetric_choice_8", "expected": "SAT", "method": "brute_force_solve_shortcut", "status": "SAT", "decisions": 0, "base_decisions": 1, "keeps_answer": true}
+{"instance": "symmetric_choice_8", "expected": "SAT", "method": "lazy_units_shortcut", "status": "SAT", "decisions": 0, "base_decisions": 1, "keeps_answer": true}
